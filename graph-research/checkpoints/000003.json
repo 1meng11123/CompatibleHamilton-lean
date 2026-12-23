@@ -1,0 +1,158 @@
+{
+  "goal": "main.tex 相容 Hamilton 圈阈值的 Lean 形式化，仅信任稿件引用的外部结果",
+  "summary": "第3节匹配判据、分数推论、平稳性公式和文末精确 B* 公式已编译。",
+  "tracks": {
+    "main": {
+      "status": "低密度下界尚缺",
+      "next": "验证第6节对覆盖与吸收的归约。"
+    }
+  },
+  "claims": {
+    "OPT": {
+      "statement": "1/2 ≤ d < 1 的最小值、连续性、参数界",
+      "depends": [],
+      "note": "代数证书",
+      "track": "main",
+      "evidence": [
+        "source/main.tex",
+        "Sharp/Opt.lean"
+      ],
+      "state": "PROVED"
+    },
+    "UP": {
+      "statement": "全区间显式构造、阈值上界",
+      "depends": [
+        "OPT"
+      ],
+      "note": "单色度常数24",
+      "track": "main",
+      "evidence": [
+        "Sharp/Model.lean",
+        "Sharp/Blocks.lean",
+        "Sharp/Arcs.lean",
+        "Sharp/Owners.lean",
+        "Sharp/Construction.lean",
+        "Sharp/Rounding.lean",
+        "Sharp/Threshold.lean"
+      ],
+      "state": "PROVED"
+    },
+    "HIGH": {
+      "statement": "BDGL 定理1.6作为前提时，5/9 ≤ d < 1 两个等式成立",
+      "depends": [
+        "UP"
+      ],
+      "note": "依赖外部定理",
+      "track": "main",
+      "evidence": [
+        "Sharp/External.lean"
+      ],
+      "state": "PROVED"
+    },
+    "LOW": {
+      "statement": "1/2 ≤ d < 5/9 的相容 Hamilton 圈下界",
+      "depends": [],
+      "note": "待形式化",
+      "track": "main",
+      "evidence": [],
+      "state": "GAP"
+    },
+    "FRAC": {
+      "statement": "匹配判据、两种标记引理和分数相容转移推论",
+      "depends": [
+        "OPT"
+      ],
+      "note": "配对通过双覆盖和 Hall 定理，线性分离用 Mathlib",
+      "track": "main",
+      "evidence": [
+        "Sharp/Model.lean",
+        "Sharp/Counts.lean",
+        "Sharp/Table.lean",
+        "Sharp/Hall.lean",
+        "Sharp/Double.lean",
+        "Sharp/Clone.lean",
+        "Sharp/Dual.lean",
+        "Sharp/Transitions.lean",
+        "Sharp/Fractional.lean",
+        "Sharp/Perfect.lean",
+        "Sharp/Criterion.lean"
+      ],
+      "state": "PROVED"
+    },
+    "WALK": {
+      "statement": "给定满足质量界和边际一致的分数权重，游走转移平稳",
+      "depends": [],
+      "note": "未证整条路径打包引理",
+      "track": "main",
+      "evidence": [
+        "Sharp/Walk.lean",
+        "Sharp/Transitions.lean"
+      ],
+      "state": "PROVED"
+    },
+    "FIN": {
+      "statement": "n≥12 时 prop:finite 的 B* 公式和 m≥1 时 B*(6m,3m)=m-1",
+      "depends": [
+        "FRAC"
+      ],
+      "note": "ExactStar 为给定界保证和下一整数失败",
+      "track": "main",
+      "evidence": [
+        "Sharp/Factor.lean",
+        "Sharp/Parity.lean",
+        "Sharp/NearlyRegular.lean",
+        "Sharp/FiniteUpper.lean",
+        "Sharp/FiniteMath.lean",
+        "Sharp/Finite.lean",
+        "Sharp/Arcs.lean",
+        "Sharp/Blocks.lean",
+        "Sharp/Construction.lean",
+        "work/build3.log"
+      ],
+      "state": "PROVED"
+    }
+  },
+  "failures": {},
+  "version": 3,
+  "parent": "67f8af5b549fd4464b82ecada0b1d6ceddf8b4e508b0d75fc5415614dc2b7e6f",
+  "saved_at": "2026-12-20T08:22:23.268963+00:00",
+  "fingerprints": {
+    "OPT": "85f398d35e51da3846c113c4349da78d883e7837a05730c7c6ef173f5f35955c",
+    "UP": "27b6c5c33eff2e4e591b49a20f61551366dc04f20f6980b675a8778ee510c989",
+    "HIGH": "3742e47b9c258616ff37ba52ae81a300dcd29dca9286ccf95a6810c3c9f99d48",
+    "LOW": "176d2de89e52ffd44378a9206b8b43a836accaf2a27f9ae141b54011be69ffd9",
+    "FRAC": "2ef78363bff96eb8148fbb583051a646f5abb26f6825b9a60a9627c725c8ffcd",
+    "WALK": "3052a3cb26d6fe5561a7a4a282b3d4b1317a336b6f4f9c34d91a59fd0303a439",
+    "FIN": "b9d43b382e9e576af6f32c02ad0c14d821c5285e9e869e525cc05a623b65f575"
+  },
+  "hashes": {
+    "source/main.tex": "be878d249b33ce2da8d8fa87bc84b9ad2ef32770c695533b3faf5296e90bf8b5",
+    "Sharp/Opt.lean": "76e26b0d3c7d0739784f4533b8f0fdfcc62213ccebd62ece1c0f3debdb2392a9",
+    "Sharp/Model.lean": "65fc751d3cf89773a7552fe16c758284e226611015be639150368f75afc63795",
+    "Sharp/Blocks.lean": "d8055e14a320114093d4d3bd832f8cda4b17ad517780c80b91a3d3ae961607f1",
+    "Sharp/Arcs.lean": "14e8438e6c5c20e4be1d3175b071e45769dae388bb9e9405e503214104e67127",
+    "Sharp/Owners.lean": "9fe40b00031a86677b8d52d0a2df158fac415aafb207df395aa6e098361306aa",
+    "Sharp/Construction.lean": "55aa7997799a893ad728ed493381587ff7f81f6d4f6dccac4a948aa435074ca7",
+    "Sharp/Rounding.lean": "18cdd9d61e87208d2b1f37ef79698f5a18df5c580f9d8cbfb1fa8551045ee28e",
+    "Sharp/Threshold.lean": "5242554e4671b46fd6a09dec5f985de7bc5b42ac8c0633451170f969975431af",
+    "Sharp/External.lean": "6167ca61cd4581367793f553e39cd294dd6217923bee451736c0896040afa928",
+    "Sharp/Counts.lean": "27213c9245ccc18ab32958f36fce067cdef74a4a27500927307cb00a45c8a06c",
+    "Sharp/Table.lean": "e1c428e851f443816cc13ced148355b7fb75521ce7094401cedd6e6dd4066cfe",
+    "Sharp/Hall.lean": "fb23b76f096d9eda76c470225ad290c7e9701fb17379ec511fa304d79d118fd1",
+    "Sharp/Double.lean": "b050393659a43c436acbc181b554239fdc876496fc40fe60b3ee1ee125ebfa80",
+    "Sharp/Clone.lean": "7ee98d9009371eeedb671a2bedc18d3ea4d7b81c8b82d325f0705582c8d19fea",
+    "Sharp/Dual.lean": "5f1469935c5546a3627adddbdc0610fe23052b7492614bcfe3d56214fd2cff66",
+    "Sharp/Transitions.lean": "3ec917e6d11a364b2fd5038ccfd84f0c6f2241c1aced77782809f43249e53a76",
+    "Sharp/Fractional.lean": "7479fff731142dee6f9c931cd0dba0e7d01d33b40a85446bb6c06b966a64ac1c",
+    "Sharp/Perfect.lean": "b94abf1bb96054c6bfaefe6df5882071aeeb38099b228559630458d6100fca14",
+    "Sharp/Criterion.lean": "0dd7fb267db87cb6ef31468285d327d44713e16f7d65f9ac9df9d342ce247afd",
+    "Sharp/Walk.lean": "ae89937977166105da8e9ee048f38cd65d9feee029fe1a6fff7725980617a202",
+    "Sharp/Factor.lean": "061b5b62af4fae4ae3dadeceb1d238075b8d75517f435145f74d264e1aa73254",
+    "Sharp/Parity.lean": "86d553b2059dd66f643bcc31112b6d0ca996cf79f1e941971b3f3c9e62afe2d9",
+    "Sharp/NearlyRegular.lean": "26c7bef0a301b6b847271faae4dcd9b301a3bab327045b88a62f574628d8b688",
+    "Sharp/FiniteUpper.lean": "9828cc9ff871676745785ac684310f8b69616f53bdf2f6b34ebb7f54907b71d8",
+    "Sharp/FiniteMath.lean": "a24625717ca0ffb699222b96964fda6425d1c5028841985992dba793eaf64ea2",
+    "Sharp/Finite.lean": "86d8d49c6954f67aee72b58604e894ef9c9c99c8d3fee03ffebf2614e41053f4",
+    "work/build3.log": "11dc69e5131c5b877d17c792b8360bc626bb9c152ee6816b204ec95ac7740ae0"
+  }
+}

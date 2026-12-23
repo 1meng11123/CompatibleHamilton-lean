@@ -1,0 +1,401 @@
+{
+  "goal": "main.tex 相容 Hamilton 圈阈值的 Lean 形式化，仅信任稿件引用的外部结果",
+  "summary": "已证明 dirac_absorption，消去 d=1/2 第一个参数；只剩 Exceptional。Lake 重建 Usual、Plan 成功。",
+  "tracks": {
+    "main": {
+      "status": "已证明 dirac_absorption，消去 d=1/2 第一个参数；只剩 Exceptional。Lake 重建 Usual、Plan 成功。",
+      "next": "用 prescribe 拼接预设路径，在两类分区分别调用稠密与平衡覆盖。"
+    }
+  },
+  "claims": {
+    "OPT": {
+      "statement": "1/2 ≤ d < 1 的最小值、连续性、参数界",
+      "depends": [],
+      "note": "代数证书",
+      "track": "main",
+      "evidence": [
+        "source/main.tex",
+        "Sharp/Opt.lean"
+      ],
+      "state": "PROVED"
+    },
+    "UP": {
+      "statement": "全区间显式构造、阈值上界",
+      "depends": [
+        "OPT"
+      ],
+      "note": "单色度常数24",
+      "track": "main",
+      "evidence": [
+        "Sharp/Model.lean",
+        "Sharp/Blocks.lean",
+        "Sharp/Arcs.lean",
+        "Sharp/Owners.lean",
+        "Sharp/Construction.lean",
+        "Sharp/Rounding.lean",
+        "Sharp/Threshold.lean"
+      ],
+      "state": "PROVED"
+    },
+    "HIGH": {
+      "statement": "BDGL 定理1.6作为前提时，5/9 ≤ d < 1 两个等式成立",
+      "depends": [
+        "UP"
+      ],
+      "note": "依赖外部定理",
+      "track": "main",
+      "evidence": [
+        "Sharp/External.lean"
+      ],
+      "state": "PROVED"
+    },
+    "LOW": {
+      "statement": "1/2 ≤ d < 5/9 的相容 Hamilton 圈下界",
+      "depends": [],
+      "note": "严格大于1/2已证明，等号不在 BDGL 6.1 适用范围内",
+      "track": "main",
+      "evidence": [
+        "Sharp/Interior.lean",
+        "work/audit.log"
+      ],
+      "state": "PARTIAL"
+    },
+    "FRAC": {
+      "statement": "匹配判据、两种标记引理和分数相容转移推论",
+      "depends": [
+        "OPT"
+      ],
+      "note": "配对通过双覆盖和 Hall 定理，线性分离用 Mathlib",
+      "track": "main",
+      "evidence": [
+        "Sharp/Model.lean",
+        "Sharp/Counts.lean",
+        "Sharp/Table.lean",
+        "Sharp/Hall.lean",
+        "Sharp/Double.lean",
+        "Sharp/Clone.lean",
+        "Sharp/Dual.lean",
+        "Sharp/Transitions.lean",
+        "Sharp/Fractional.lean",
+        "Sharp/Perfect.lean",
+        "Sharp/Criterion.lean"
+      ],
+      "state": "PROVED"
+    },
+    "WALK": {
+      "statement": "给定满足质量界和边际一致的分数权重，游走转移平稳",
+      "depends": [],
+      "note": "未证整条路径打包引理",
+      "track": "main",
+      "evidence": [
+        "Sharp/Walk.lean",
+        "Sharp/Transitions.lean"
+      ],
+      "state": "PROVED"
+    },
+    "FIN": {
+      "statement": "n≥12 时 prop:finite 的 B* 公式和 m≥1 时 B*(6m,3m)=m-1",
+      "depends": [
+        "FRAC"
+      ],
+      "note": "ExactStar 为给定界保证和下一整数失败",
+      "track": "main",
+      "evidence": [
+        "Sharp/Factor.lean",
+        "Sharp/Parity.lean",
+        "Sharp/NearlyRegular.lean",
+        "Sharp/FiniteUpper.lean",
+        "Sharp/FiniteMath.lean",
+        "Sharp/Finite.lean",
+        "Sharp/Arcs.lean",
+        "Sharp/Blocks.lean",
+        "Sharp/Construction.lean",
+        "work/build3.log"
+      ],
+      "state": "PROVED"
+    },
+    "SMOOTH": {
+      "statement": "给定度数和禁配余量，普通及稳健条件下存在满质量且单项 O(1/n²) 的分数权重",
+      "depends": [
+        "FRAC",
+        "WALK"
+      ],
+      "note": "确定性迭代，边际对称使删边不会造成另一端超额",
+      "track": "main",
+      "evidence": [
+        "Sharp/Trim.lean",
+        "Sharp/Smooth.lean",
+        "Sharp/Stability.lean",
+        "Sharp/Induced.lean",
+        "Sharp/Pool.lean",
+        "Sharp/Density.lean"
+      ],
+      "state": "PROVED"
+    },
+    "COVER": {
+      "statement": "prop:cover(i)(ii) 在原稿 thm:nibble 外部前提下成立",
+      "depends": [
+        "SMOOTH"
+      ],
+      "note": "确定性选择低代价路径后剪除高次数点关联超边",
+      "track": "main",
+      "evidence": [
+        "Sharp/Grow.lean",
+        "Sharp/Cheap.lean",
+        "Sharp/Hyper.lean",
+        "Sharp/Prune.lean",
+        "Sharp/Nibble.lean",
+        "Sharp/Packing.lean",
+        "Sharp/Reduction.lean"
+      ],
+      "state": "PROVED"
+    },
+    "OPENRANGE": {
+      "statement": "1/2 < d < 1 时 thm:main 和 thm:pc 在 PSou_2_2、BDGL_6_1 前提下成立",
+      "depends": [
+        "COVER",
+        "UP"
+      ],
+      "note": "Audit.lean 只增加 balanced_covers 的公理检查，复验原有声明的输出未变。",
+      "track": "main",
+      "evidence": [
+        "Sharp/Interior.lean",
+        "Audit.lean",
+        "work/audit.log",
+        "work/build5.log",
+        "lean-toolchain",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "work/audit6.log",
+        "work/build6.log"
+      ],
+      "state": "PROVED"
+    },
+    "HALFABS": {
+      "statement": "DiracAbsorption",
+      "depends": [
+        "JOIN"
+      ],
+      "note": "用加权平均替代随机选取八元组。Grow.lean 文件名冲突已从 v6 原件按哈希恢复，新模块为 ExtendChain。",
+      "track": "main",
+      "evidence": [
+        "Sharp/Loads.lean",
+        "Sharp/Ticket.lean",
+        "Sharp/Pick.lean",
+        "Sharp/Frame.lean",
+        "Sharp/ExtendChain.lean",
+        "Sharp/Absorb.lean",
+        "Sharp/Lines.lean",
+        "Sharp/Rich.lean",
+        "Sharp/Usual.lean",
+        "work/usual2.log"
+      ],
+      "state": "PROVED"
+    },
+    "HALFEX": {
+      "statement": "Exceptional",
+      "depends": [],
+      "note": "稀疏割、近完全割、平衡及二部吸收",
+      "track": "main",
+      "evidence": [],
+      "state": "GAP"
+    },
+    "BIP": {
+      "statement": "prop:cover(iii) 平衡二部情形，在 thm:nibble 前提下",
+      "depends": [
+        "SMOOTH",
+        "COVER"
+      ],
+      "note": "双覆盖两侧计数法允许跨边最低度为0.94m、标记至多0.41m的中间问题。",
+      "track": "main",
+      "evidence": [
+        "Sharp/Cross.lean",
+        "Sharp/Bipartite.lean",
+        "Sharp/Balanced.lean",
+        "work/build6.log",
+        "work/audit6.log"
+      ],
+      "state": "PROVED"
+    },
+    "RUN": {
+      "statement": "Lean 4.32.0 对 Sharp 内各模块的重放和审计文件的编译成功",
+      "depends": [],
+      "note": "Lean 原内核重放，未独立验证。",
+      "track": "main",
+      "evidence": [
+        "Sharp.lean",
+        "Audit.lean",
+        "work/replay6.log",
+        "work/build6.log",
+        "work/audit6.log",
+        "README.md",
+        "ProofGuide.md",
+        "Sharp/Arcs.lean",
+        "Sharp/Assembly.lean",
+        "Sharp/Average.lean",
+        "Sharp/Balanced.lean",
+        "Sharp/Bipartite.lean",
+        "Sharp/Blocks.lean",
+        "Sharp/Cheap.lean",
+        "Sharp/Clone.lean",
+        "Sharp/Construction.lean",
+        "Sharp/Counts.lean",
+        "Sharp/Criterion.lean",
+        "Sharp/Cross.lean",
+        "Sharp/Density.lean",
+        "Sharp/Direct.lean",
+        "Sharp/Double.lean",
+        "Sharp/Dual.lean",
+        "Sharp/External.lean",
+        "Sharp/Factor.lean",
+        "Sharp/Finite.lean",
+        "Sharp/FiniteMath.lean",
+        "Sharp/FiniteUpper.lean",
+        "Sharp/Fractional.lean",
+        "Sharp/Grow.lean",
+        "Sharp/Hall.lean",
+        "Sharp/Hyper.lean",
+        "Sharp/Induced.lean",
+        "Sharp/Interior.lean",
+        "Sharp/Main.lean",
+        "Sharp/Model.lean",
+        "Sharp/NearlyRegular.lean",
+        "Sharp/Nibble.lean",
+        "Sharp/Opt.lean",
+        "Sharp/Owners.lean",
+        "Sharp/Packing.lean",
+        "Sharp/Parity.lean",
+        "Sharp/Perfect.lean",
+        "Sharp/Pool.lean",
+        "Sharp/Prune.lean",
+        "Sharp/Reduction.lean",
+        "Sharp/Rounding.lean",
+        "Sharp/Sampling.lean",
+        "Sharp/Smooth.lean",
+        "Sharp/Stability.lean",
+        "Sharp/Table.lean",
+        "Sharp/Threshold.lean",
+        "Sharp/Transitions.lean",
+        "Sharp/Trim.lean",
+        "Sharp/Walk.lean"
+      ],
+      "state": "COMPUTATIONAL"
+    },
+    "JOIN": {
+      "statement": "Sharp.Link.join 与 large_cuts 及 Run.close",
+      "depends": [],
+      "note": "直接 Lean 4.32.0 编译，尚未重放。特化 σ=1/10，长度界计新增顶点。",
+      "track": "main",
+      "evidence": [
+        "Sharp/Run.lean",
+        "Sharp/ArcCount.lean",
+        "Sharp/Reach.lean",
+        "Sharp/Expansion.lean",
+        "Sharp/Bridge.lean",
+        "Sharp/Join.lean"
+      ],
+      "state": "PROVED"
+    }
+  },
+  "failures": {},
+  "version": 8,
+  "parent": "4ac8657fc8f0e8b4e3962cbd4704c03e062cb85b93b510cee2eb3894bc620e2c",
+  "saved_at": "2026-12-21T02:33:58.259438+00:00",
+  "fingerprints": {
+    "OPT": "85f398d35e51da3846c113c4349da78d883e7837a05730c7c6ef173f5f35955c",
+    "UP": "27b6c5c33eff2e4e591b49a20f61551366dc04f20f6980b675a8778ee510c989",
+    "HIGH": "3742e47b9c258616ff37ba52ae81a300dcd29dca9286ccf95a6810c3c9f99d48",
+    "LOW": "476c496577a628437d8867708b1bb237979486e794b4359154647d8a3fe160b0",
+    "FRAC": "2ef78363bff96eb8148fbb583051a646f5abb26f6825b9a60a9627c725c8ffcd",
+    "WALK": "3052a3cb26d6fe5561a7a4a282b3d4b1317a336b6f4f9c34d91a59fd0303a439",
+    "FIN": "b9d43b382e9e576af6f32c02ad0c14d821c5285e9e869e525cc05a623b65f575",
+    "SMOOTH": "c6d140f3173c1478e4b55b17cd4d9969c17e897896011141762cea5d8069d0a9",
+    "COVER": "776e69a67555161d722422a88f652d03b5884f6efd3c76effed828390c55328b",
+    "OPENRANGE": "7021ef0173af7334cdb94ab64d4d295b1ee7f6d54a780e4649872dac1abe0fcd",
+    "JOIN": "e34cab06debf9e57dd00cc62af0e61891b7e2ecdbbcbc276777f0bbec7698eda",
+    "HALFABS": "ff772156d18123b7ae42279c351a85593bb001023a00f018a81e85802485caf3",
+    "HALFEX": "cd4de9f6a7b2ea0e69ddc56447ef7df07fd1f93bfe4e3dbeacd93af807e09f79",
+    "BIP": "d331d2c2638eac2e94ca238ffc452f7f26327ad8fb4e2ea2fe9621b1daca4756",
+    "RUN": "7fa6e6d7365e1d0a84fd6cf1278e166103196f307ee7e940220e497c23f1eae3"
+  },
+  "hashes": {
+    "source/main.tex": "be878d249b33ce2da8d8fa87bc84b9ad2ef32770c695533b3faf5296e90bf8b5",
+    "Sharp/Opt.lean": "76e26b0d3c7d0739784f4533b8f0fdfcc62213ccebd62ece1c0f3debdb2392a9",
+    "Sharp/Model.lean": "65fc751d3cf89773a7552fe16c758284e226611015be639150368f75afc63795",
+    "Sharp/Blocks.lean": "d8055e14a320114093d4d3bd832f8cda4b17ad517780c80b91a3d3ae961607f1",
+    "Sharp/Arcs.lean": "14e8438e6c5c20e4be1d3175b071e45769dae388bb9e9405e503214104e67127",
+    "Sharp/Owners.lean": "9fe40b00031a86677b8d52d0a2df158fac415aafb207df395aa6e098361306aa",
+    "Sharp/Construction.lean": "55aa7997799a893ad728ed493381587ff7f81f6d4f6dccac4a948aa435074ca7",
+    "Sharp/Rounding.lean": "18cdd9d61e87208d2b1f37ef79698f5a18df5c580f9d8cbfb1fa8551045ee28e",
+    "Sharp/Threshold.lean": "5242554e4671b46fd6a09dec5f985de7bc5b42ac8c0633451170f969975431af",
+    "Sharp/External.lean": "6167ca61cd4581367793f553e39cd294dd6217923bee451736c0896040afa928",
+    "Sharp/Interior.lean": "0ed469448b4e43556f2fdfe3b02826b62699f94555ea80925959e0f00e05d89f",
+    "work/audit.log": "abae144d741c02aa84e3dc2e0302d592346ad5c5e18a73dadc26ad5baf8cd3a3",
+    "Sharp/Counts.lean": "27213c9245ccc18ab32958f36fce067cdef74a4a27500927307cb00a45c8a06c",
+    "Sharp/Table.lean": "e1c428e851f443816cc13ced148355b7fb75521ce7094401cedd6e6dd4066cfe",
+    "Sharp/Hall.lean": "fb23b76f096d9eda76c470225ad290c7e9701fb17379ec511fa304d79d118fd1",
+    "Sharp/Double.lean": "b050393659a43c436acbc181b554239fdc876496fc40fe60b3ee1ee125ebfa80",
+    "Sharp/Clone.lean": "7ee98d9009371eeedb671a2bedc18d3ea4d7b81c8b82d325f0705582c8d19fea",
+    "Sharp/Dual.lean": "5f1469935c5546a3627adddbdc0610fe23052b7492614bcfe3d56214fd2cff66",
+    "Sharp/Transitions.lean": "3ec917e6d11a364b2fd5038ccfd84f0c6f2241c1aced77782809f43249e53a76",
+    "Sharp/Fractional.lean": "7479fff731142dee6f9c931cd0dba0e7d01d33b40a85446bb6c06b966a64ac1c",
+    "Sharp/Perfect.lean": "b94abf1bb96054c6bfaefe6df5882071aeeb38099b228559630458d6100fca14",
+    "Sharp/Criterion.lean": "0dd7fb267db87cb6ef31468285d327d44713e16f7d65f9ac9df9d342ce247afd",
+    "Sharp/Walk.lean": "ae89937977166105da8e9ee048f38cd65d9feee029fe1a6fff7725980617a202",
+    "Sharp/Factor.lean": "061b5b62af4fae4ae3dadeceb1d238075b8d75517f435145f74d264e1aa73254",
+    "Sharp/Parity.lean": "86d553b2059dd66f643bcc31112b6d0ca996cf79f1e941971b3f3c9e62afe2d9",
+    "Sharp/NearlyRegular.lean": "26c7bef0a301b6b847271faae4dcd9b301a3bab327045b88a62f574628d8b688",
+    "Sharp/FiniteUpper.lean": "9828cc9ff871676745785ac684310f8b69616f53bdf2f6b34ebb7f54907b71d8",
+    "Sharp/FiniteMath.lean": "a24625717ca0ffb699222b96964fda6425d1c5028841985992dba793eaf64ea2",
+    "Sharp/Finite.lean": "86d8d49c6954f67aee72b58604e894ef9c9c99c8d3fee03ffebf2614e41053f4",
+    "work/build3.log": "11dc69e5131c5b877d17c792b8360bc626bb9c152ee6816b204ec95ac7740ae0",
+    "Sharp/Trim.lean": "2cad39a3cba86c80d26a8c703ed23c0bf63c7468f21d6995d5da85d12c2ef2e6",
+    "Sharp/Smooth.lean": "3e89d154698646a7555c2cabac7f1a3509305adfac4ff40eeca889fbe22e8a52",
+    "Sharp/Stability.lean": "8875c174382f2069b67ed15b59ecb2ea2af2baadc449448662205e62b6cd1d4b",
+    "Sharp/Induced.lean": "17e4fbcd404f0af1084700c0938df4fe632cec2f826b65bf62c3a57cfdfcf674",
+    "Sharp/Pool.lean": "02ea160bc731427609e7e020644315aa4408a873ce054659801b3be7de36039a",
+    "Sharp/Density.lean": "ad82c53c9daaefefa777097ce13bec78eb4b5e64022ed05a9df10da6205acf28",
+    "Sharp/Grow.lean": "49357d2e12ee37675014067610209be518e31ab572bd6845cdd47919d925451e",
+    "Sharp/Cheap.lean": "36d1c925265fdb811a8ee3681f431a9993d52fec72ca704a344dae937c223ea0",
+    "Sharp/Hyper.lean": "6c0f84f8b924e9262c4ab45f95dda5bacab4cf0c412e3870edd5159fa3d9ad02",
+    "Sharp/Prune.lean": "5c16f90f271def6a1969158ac4a8710187ae9117945fe20bfa2c1e17bc600792",
+    "Sharp/Nibble.lean": "999384e53e32dcc948ad6b720ca41f85af52e7d3512dfb518ae3f43492fb54a0",
+    "Sharp/Packing.lean": "598a59f98702bd93b4a5ccec8a1fba7b03152ffda2b7a64d1c78c6d244bad602",
+    "Sharp/Reduction.lean": "b9b0ef8513e6d9a98d1a11a9b805e14f7cc7ace6d52b0cf88bc0ba22562753b0",
+    "Audit.lean": "f851e98f6780a124d5c163f2da18b1cdaeeb55ac0b171e29f85c92c683282e66",
+    "work/build5.log": "2e3e4c83305726ca94ce4ad163f9db90d22a7082c5120f29a23230dc0f4558ca",
+    "lean-toolchain": "2773c517aa90b66ea8a2c52bddddf84393157797f8341be0df45294fff7fd32e",
+    "lake-manifest.json": "6d274ace61995f366e2077c51edbb5628754a2e3f5d10fd354614ed9f180963f",
+    "lakefile.toml": "2b2638b157d488f5aad136d3f76e2e7ebc69ebf10e8c24ffa56759bafb935d34",
+    "work/audit6.log": "4ecd261f7cd904e554ba9668599af1e07362bcf2e00e62d5d0ea2a423a21e5b2",
+    "work/build6.log": "73214069ddd1b5f8545a74cc84394bd795d1ba88f03c6a45d82cf35b3d17e947",
+    "Sharp/Run.lean": "5afa1f43848b04fcfdf8b0fa8a79769e182b734d6330996ae4089fca1b399c60",
+    "Sharp/ArcCount.lean": "1ecd37890d4e0a5000521fa0567de451c31e27488ece47fb4522e26f17a5b2c5",
+    "Sharp/Reach.lean": "db525af2d504b38703469394617b4c541c1430e7ae09bcb3ec23c7a9d1719f7f",
+    "Sharp/Expansion.lean": "dd923222f4820ea8228dd3dc2d696029ae14ac00f624e4ccb1270052afd51452",
+    "Sharp/Bridge.lean": "73dd79ae0c7f5a44af908c9368cbed8baa0a37d7862402832f13bdc36be8d100",
+    "Sharp/Join.lean": "633c7e04f99ca823a56cc3ad82a96c1f9dbd3d9e97ae033e880fe645d4607d1a",
+    "Sharp/Loads.lean": "f3bd0218b5fe8e304f8ea49174838e152f8714027d2b8c99fc5fb806e5db3522",
+    "Sharp/Ticket.lean": "f37690ecf4f7d3ba971d01143a25aa3301eaa35f2eff0be895b03c9243d5d548",
+    "Sharp/Pick.lean": "80924ba24dd5f3f4c4eda542ef2dc7ecb87135b70193a68b57ead71fc79e2d8a",
+    "Sharp/Frame.lean": "497f6634c70c0766f703026b0fc9ab8706780c4b79be3210613329d1aeeaa9c9",
+    "Sharp/ExtendChain.lean": "02d3d195015da42fe5f06c6e6807622caa5e0be0ca5da00e48705b5dfebbadba",
+    "Sharp/Absorb.lean": "4ac5656c36b3524c6bcabe8d235ec4c2e42966661b52095d79da0066b040db0f",
+    "Sharp/Lines.lean": "358e8caeae7d01581292830c9ef6a9dcfadb1677df8145c52087bb90e69f29b1",
+    "Sharp/Rich.lean": "f7882ded81e4ac4da3fabb49cae95f25e8293b5fed4cbf937d2b8617f94d6031",
+    "Sharp/Usual.lean": "9530b577966e2cab1aa1f205510dfad1d1b47bfb556a1a19cafc69956c945f9d",
+    "work/usual2.log": "48f07c6bb43bf5b72bda40e8a01acef3a2cbfaef07b788f723c309384c8e0e2f",
+    "Sharp/Cross.lean": "54ce112cebb20703a35a32eb9e0eba245a3edd535a5e35dd61e449f3831c9bd3",
+    "Sharp/Bipartite.lean": "bf5d05bbff5aba7248f1dd3d98df74e735b389420e2bcf982f86fff5e55c8a84",
+    "Sharp/Balanced.lean": "521bb8d3c06e14da1df4e5e742a221327e2db8d9536f047504c3c4e9f00f5a54",
+    "Sharp.lean": "60690271a6f77785dadbf3b0bbeb5c5386a31bc4a63c14c21db25aa7ef328e0c",
+    "work/replay6.log": "84f2b68edeacb0f118dd419dc43d5401db960a5a6361d4279bca31b5b925ecb0",
+    "README.md": "a45d609212d43dc6e38488a6411cbfff9ead77896cf46e9796a1c17f4d1c5688",
+    "ProofGuide.md": "b001965f75673b82a7dd1f54edd5a757a1171f5093a222c54f1d6b02aafc2ac8",
+    "Sharp/Assembly.lean": "439cbb1796036ef0e495f75951bab0e892ba3d1f41f38e471522e2c08ea746a8",
+    "Sharp/Average.lean": "fc3f958b74be7a0acd42c8e3b125c017a7b11503f1e7bb30bdd4af54544d6a91",
+    "Sharp/Direct.lean": "390654ffeb4f78b4b0b643e6c2334d27dd4ca68551192f4073d3228286bbde59",
+    "Sharp/Main.lean": "ac5a09efb36c43cbee14de2cd2e88a8ce36d56770a8e561d015ef1a5155d2b72",
+    "Sharp/Sampling.lean": "99657d66a4649a7505d7fc887b60c61cb0e51dd40177a64ccb0aa72bd3ec0f9a"
+  }
+}

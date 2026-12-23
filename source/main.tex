@@ -1,0 +1,1019 @@
+\documentclass[a4paper, 10pt]{article}
+\pdfoutput=1
+
+%%%%% Fonts, symbols, colours, microtypography
+\usepackage{amsfonts,amsmath,amssymb,mathtools,microtype} % Symbols & microtypography
+\usepackage{relsize}
+\usepackage[dvipsnames]{xcolor} % Colours with names -- see https://www.overleaf.com/learn/latex/Using_colours_in_LaTeX for list
+\usepackage[noBBpl]{mathpazo} % Palatino, but not for mathbb
+
+\DeclareFontFamily{U}{cmr}{}
+
+\DeclareFontShape{U}{cmr}{m}{n}{
+<-6> cmr5
+<6-7> cmr6
+<7-8> cmr7
+<8-9> cmr8
+<9-10> cmr9
+<10-12> cmr10
+<12-> cmr12}{}
+
+\DeclareSymbolFont{Xcmr} {U} {cmr}{m}{n}
+\DeclareMathSymbol{\Delta}{\mathord}{Xcmr}{'001}
+\DeclareMathSymbol{\Upsilon}{\mathord}{Xcmr}{'007}
+\DeclareMathSymbol{\Omega}{\mathord}{Xcmr}{'012}
+
+%%%%% Figures, tables, lists
+\usepackage[labelsep = period, labelfont = bf, justification = centering]{caption}
+\usepackage{float,graphicx,subcaption}
+\DeclareCaptionSubType*[roman]{figure}
+\renewcommand\thesubfigure{\roman{subfigure}}
+\usepackage{booktabs,makecell}
+\usepackage{enumitem,mdwlist}
+\setlist[itemize]{topsep=0ex,itemsep=0ex,parsep=0.4ex}
+\setlist[enumerate]{topsep=0ex,itemsep=0ex,parsep=0.4ex}
+
+%%%%% Tikz Diagrams
+\usepackage{pgf,tikz,ifthen,calc}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+%%%%% Page layout
+\usepackage[left = 2.5cm, right = 2.5cm, top = 2.5cm, bottom = 2.5cm, headsep = 12pt, headheight = 15pt]{geometry}
+\usepackage{parskip}
+
+%%%%% Hyperlinking
+\usepackage[hyphens]{url} % Urls together with line breaking them
+\usepackage[linktoc = all, hidelinks, colorlinks, unicode=true, pagebackref=true]{hyperref} % Must be loaded after url
+\usepackage{amsthm}
+\usepackage[capitalise, compress, nameinlink, noabbrev]{cleveref} % Must be loaded after hyperref
+\newcommand{\creflastconjunction}{, and\nobreakspace}
+\hypersetup{linkcolor={blue!70!black}, citecolor={green!70!black}, urlcolor={blue!70!black}}
+
+%%%%% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}{Claim}[theorem]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{definition}{Definition}{Definitions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{conjecture}{Conjecture}{Conjectures}
+\crefname{claim}{Claim}{Claims}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{fact}{Fact}{Facts}
+\crefname{observation}{Observation}{Observations}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{remark}{Remark}{Remarks}
+\crefname{section}{\S}{\S\S} % Names section as the section sign. If want no space between, then use \crefformat{section}{#2\S#1#3} instead
+\Crefname{section}{Section}{Sections} % Sentences shouldn't start with abbreviation
+\crefname{subsection}{\S}{\S\S} % Names subsection as the subsection sign before the number with no space. If want no space between, then use \crefformat{subsection}{#2\S#1#3} instead
+\Crefname{subsection}{Subsection}{Subsections} % Sentences shouldn't start with abbreviation
+\newenvironment{proofclaim}[1][Proof of claim]{\begin{proof}[#1]\renewcommand*{\qedsymbol}{\(\blacksquare\)}}{\end{proof}}
+\newenvironment{prooffact}[1][Proof of fact]{\begin{proof}[#1]\renewcommand*{\qedsymbol}{\(\blacksquare\)}}{\end{proof}}
+
+%%%%% Bibliography
+\newcommand*{\specialuparrow}{\uparrow}
+\renewcommand*{\backrefsep}{, }
+\renewcommand*{\backreftwosep}{, }
+\renewcommand*{\backreflastsep}{, }
+\renewcommand*{\backref}[1]{}
+\renewcommand*{\backrefalt}[4]{
+\ifcase #1 Not cited.%
+\or $\specialuparrow$#2%
+\else $\specialuparrow$#2%
+\fi%
+}
+
+%%%%% Renew commands
+\renewcommand{\epsilon}{\varepsilon}
+\renewcommand{\ge}{\geqslant}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\emptyset}{\varnothing}
+
+%%%%% Brackets
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+%%%%% Commands
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\lhs}{Left}
+\DeclareMathOperator{\rhs}{Right}
+\newcommand{\defn}[1]{\textcolor{Maroon}{\emph{#1}}}
+\newcommand*{\eps}{\varepsilon}
+%%%%% mathbold and mathcal
+\newcommand*{\bE}{\mathbb{E}}
+\newcommand*{\bN}{\mathbb{N}}
+\newcommand*{\bF}{\mathbb{F}}
+\newcommand*{\F}{\mathcal{F}}
+\newcommand*{\N}{\mathbb{N}}
+\newcommand*{\bP}{\mathbb{P}}
+\newcommand*{\bR}{\mathbb{R}}
+\newcommand*{\bZ}{\mathbb{Z}}
+\newcommand*{\cA}{\mathcal{A}}
+\newcommand*{\cB}{\mathcal{B}}
+\newcommand*{\cD}{\mathcal{D}}
+\newcommand*{\cE}{\mathcal{E}}
+\newcommand*{\cF}{\mathcal{F}}
+\newcommand*{\cG}{\mathcal{G}}
+\newcommand*{\cH}{\mathcal{H}}
+\newcommand*{\cL}{\mathcal{L}}
+\newcommand*{\cO}{\mathcal{O}}
+\newcommand*{\cP}{\mathcal{P}}
+\newcommand*{\cQ}{\mathcal{Q}}
+\newcommand*{\cR}{\mathcal{R}}
+\newcommand*{\cT}{\mathcal{T}}
+\newcommand*{\cV}{\mathcal{V}}
+\newcommand*{\cW}{\mathcal{W}}
+\newcommand*{\fL}{\mathfrak{L}}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[UKenglish]{babel}
+
+
+
+\newcommand{\pc}{\mathrm{pc}}
+\newcommand{\mono}{\mathrm{mon}}
+\newcommand{\eord}{e^{\to}}
+\newcommand{\Dmon}{\Delta_{\mono}}
+\newcommand{\rev}{\overleftarrow}
+\emergencystretch=1em
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\setlength{\parskip}{5pt plus 1pt}
+
+\hypersetup{pdftitle={The sharp threshold for compatible Hamilton cycles in dense graphs},
+pdfsubject={Incompatibility systems and properly coloured Hamilton cycles},
+pdfkeywords={Dirac graph, Hamilton cycle, incompatible transitions, fractional matching}}
+\title{The sharp threshold for compatible Hamilton cycles\\ in dense graphs}
+% Insert the agreed author list, affiliations and acknowledgements here.
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+\begin{abstract}
+An incompatibility system on a graph forbids certain pairs of incident edges. It is $b$-bounded if each edge is incompatible with at most $b$ other edges at each of its endpoints. For $1/2\le\delta<1$, let $\mu(\delta)$ be the supremum of all $\lambda$ for which every sufficiently large $n$-vertex graph of minimum degree at least $\delta n$ with a $\lambda n$-bounded system contains a Hamilton cycle avoiding all forbidden pairs.
+
+We show that $\mu(\delta)=\delta-1/3$ for $1/2\le\delta\le5/9$ and $\mu(\delta)=(\delta+\sqrt{2\delta-1})/4$ for $5/9\le\delta<1$. This answers a question of Behague, Di Braccio, Granet and Lo. In particular, the sharp asymptotic constant for Dirac graphs is $1/6$. The same function gives the threshold for properly coloured Hamilton cycles in terms of the maximum monochromatic degree.
+
+The proof relates systems of compatible transitions to fractional perfect matchings in an auxiliary graph with two copies of each vertex. A stationary walk then gives a packing of compatible paths. The two parts of the formula arise from the same optimisation, both in the matching argument and in an extremal colouring. For all sufficiently large $n$ we also determine the exact fractional threshold for integer minimum degree bounds between $n/2$ and $5n/9$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Dirac's theorem~\cite{Dirac} states that every graph on $n\ge3$ vertices with minimum degree at least $n/2$ contains a Hamilton cycle. Suppose that at each vertex we forbid certain pairs of incident edges from appearing consecutively on the cycle. How many such restrictions can one impose while retaining the conclusion of Dirac's theorem?
+
+Let $G$ be a graph and write $E_v$ for the set of edges incident with $v$. An \defn{incompatibility system} on $G$ is a family $\F=(\F_v)_{v\in V(G)}$ with $\F_v\subseteq\binom{E_v}{2}$. Two distinct edges in $E_v$ are \defn{incompatible} if they form a pair in $\F_v$, and are \defn{compatible} otherwise. A subgraph is compatible if it contains no incompatible pair. For a real number $b\ge0$, we say that $\F$ is \defn{$b$-bounded} if
+\[
+ \big|\{f\in E_v:\{e,f\}\in\F_v\}\big|\le b
+ \qquad\text{for every }v\in V(G)\text{ and }e\in E_v.
+\]
+In particular, the bound is imposed separately at the two endpoints of an edge.
+
+Krivelevich, Lee and Sudakov~\cite{KLS} proved that there is an absolute constant $\mu>0$ such that every sufficiently large $n$-vertex Dirac graph admits a compatible Hamilton cycle for every $\mu n$-bounded incompatibility system. Their proof gives a constant of order $10^{-16}$, and they asked for the optimal value. Related questions have been studied for powers of Hamilton cycles~\cite{CHY} and for graph tilings~\cite{HLWY}.
+
+Behague, Di Braccio, Granet and Lo~\cite{BDGL} considered the dependence of the optimal constant on the minimum degree. We use the following equivalent form of their definition.
+\begin{definition}\label[definition]{def:mu}
+For $1/2\le\delta<1$, let $\mu(\delta)$ be the supremum of the real numbers $c\ge0$ with the following property. For every $0\le\lambda<c$ there exists $n_0$ such that whenever $n\ge n_0$, $G$ is an $n$-vertex graph with $\delta(G)\ge\delta n$ and $\F$ is a $\lambda n$-bounded incompatibility system on $G$, there is an $\F$-compatible Hamilton cycle in $G$.
+\end{definition}
+
+For $1/2<\delta<1$, Behague, Di Braccio, Granet and Lo~\cite[Propositions 1.4 and 1.5, Theorem 1.6]{BDGL} proved that
+\begin{equation}\label{eq:old}
+ \frac{\delta+\sqrt{2\delta-1}}{4}
+ \le \mu(\delta)\le
+ \min\left\{\frac{\delta}{2},\,\delta-\frac13\right\}.
+\end{equation}
+Their upper bounds also hold at $\delta=1/2$. The bounds in~\eqref{eq:old} agree at $\delta=5/9$, where they give $\mu(5/9)=2/9$. They asked for the value of $\mu(\delta)$ throughout the interval~\cite[Question 8.1]{BDGL}.
+
+\begin{theorem}\label[theorem]{thm:main}
+For every $1/2\le \delta<1$,
+\begin{equation}\label{eq:formula}
+ \mu(\delta)=f(\delta):=
+ \begin{cases}
+  \displaystyle\delta-\frac13,&\displaystyle\frac12\le\delta\le\frac59,\\[5pt]
+  \displaystyle\frac{\delta+\sqrt{2\delta-1}}4,&\displaystyle\frac59<\delta<1.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+Thus the upper bound $\delta-1/3$ in~\eqref{eq:old} is sharp up to $5/9$, and the lower bound there is sharp from $5/9$ onwards. We have $\lim_{\delta\uparrow1}\mu(\delta)=1/2$. No simple graph meets the degree condition at $\delta=1$. The other endpoint gives the following result.
+\begin{corollary}\label[corollary]{cor:dirac}
+For every $0<\eps<1/6$ and all sufficiently large $n$, every $n$-vertex graph of minimum degree at least $n/2$ with a $(1/6-\eps)n$-bounded incompatibility system contains a compatible Hamilton cycle. For all sufficiently large $n$ divisible by six, this fails for an $n/6$-bounded system.
+\end{corollary}
+
+The second assertion follows from \cref{prop:finite}, since a compatible Hamilton cycle gives a fractional compatible transition system. For instance, when $n=6k$ with $k$ odd, add $2k-1$ universal vertices to a $(k+1)$-regular graph on $4k+1$ vertices and forbid pairs of incident edges in the regular graph~\cite[Proposition 1.5]{BDGL}. The minimum degree is $3k$ and the bound is $k$. A compatible cycle uses at most $2k$ edges of the regular graph, whereas a Hamilton cycle needs at least $6k-2(2k-1)=2k+2$.
+
+\subsection{Properly coloured Hamilton cycles}
+
+In an edge-coloured graph $G$, let $\Dmon(G)$ denote the largest number of edges of a single colour incident with a vertex. A subgraph is \defn{properly coloured} if any two incident edges in it have distinct colours. A \defn{$2$-factor} is a spanning union of vertex-disjoint cycles. The corresponding problem for complete graphs goes back to Bollob\'as and Erd\H{o}s~\cite{BE}. Lo~\cite{Lo} proved that for every fixed $\eps>0$, the bound $\Dmon(K_n)\le(1/2-\eps)n$ suffices for all sufficiently large $n$.
+
+Define $\mu_{\pc}(\delta)$ as in \cref{def:mu}, requiring a properly coloured Hamilton cycle in every edge-coloured $G$ satisfying $\delta(G)\ge\delta n$ and $\Dmon(G)\le\lambda n$. Forbidding incident pairs of the same colour gives a $(\Dmon(G)-1)$-bounded system, so $\mu_{\pc}(\delta)\ge\mu(\delta)$. Our construction in \cref{sec:construction} gives the matching upper bound even for coloured graphs.
+\begin{theorem}\label[theorem]{thm:pc}
+For every $1/2\le\delta<1$, we have $\mu_{\pc}(\delta)=f(\delta)$. More precisely, for every such $\delta$ and all sufficiently large $n$ there exists an edge-coloured graph $G$ of order $n$ with
+\[
+ \delta(G)\ge\delta n,\qquad \Dmon(G)\le f(\delta)n+O_\delta(1)
+\]
+and no properly coloured spanning $2$-factor.
+\end{theorem}
+
+\subsection{Overview of the proof}
+
+A compatible Hamilton cycle makes one choice at each vertex, namely a pair of compatible incident edges. An edge chosen at one endpoint must also be chosen at the other. We first relax the local choices to probability distributions and require the probabilities of using each edge to agree at its endpoints. This leads to three steps.
+
+\emph{Fractional transitions.}
+In \cref{sec:frac} we show that, for a fixed host graph, solvability of this relaxation for every bounded system can be tested using fractional perfect matchings. In each test only one set of incident edges is marked at each vertex. One copy of the vertex can use any edge, while a second copy can use only unmarked edges. A deficient independent set in the resulting graph gives a partition into six classes. Counting the marks in two ways leads to
+\[
+ \min_{0\le t\le1/3}\frac{(1-t)(\delta-t)}{2(1-2t)}.
+\]
+The same expression is the maximum monochromatic degree, up to normalisation and rounding, in the construction of \cref{sec:construction}. Its minimiser moves away from the endpoint $1/3$ precisely when $\delta>5/9$.
+
+\emph{Path covers.}
+The regular spanning subgraph used in~\cite{BDGL} need not have degree larger than twice the desired incompatibility bound when $\delta<5/9$. We instead average fractional transitions over small induced subgraphs. The resulting distribution on directed edges is stationary for a compatible walk. In \cref{sec:cover} we use this walk to give small codegrees in an auxiliary hypergraph of paths and apply a matching theorem.
+
+\emph{Absorption and the Dirac case.}
+In \cref{sec:join} we adapt the connecting argument of~\cite{BDGL} to a cut condition. We choose pairs of short paths before joining them, so that absorption only requires reversing the connecting segment and changing two edges. At the Dirac threshold the deletion of an absorbing set may leave a graph of minimum degree slightly below half its order. In \cref{sec:general} we use a robust form of the fractional result when all large vertex sets span many edges. The remaining graphs have either a sparse or an almost complete cut with almost equal sides. We treat them in \cref{sec:extreme}, taking particular care of the imbalance between the two parts in the latter case.
+
+\paragraph{Notation.}
+All graphs are finite and simple. We write $N(v)$ and $d(v)$ for the neighbourhood and degree of $v$ in the graph under consideration, and $\alpha(G)$ for the independence number of $G$. Write $G-X=G[V(G)\setminus X]$. A subgraph inherits the restrictions on its incident edge pairs. For possibly intersecting sets $X,Y\subseteq V(G)$, put
+$\eord_G(X,Y)=\sum_{x\in X}|N_G(x)\cap Y|$.
+For disjoint sets we write $e_G(X,Y)$ instead. A path is given by its vertex sequence, its order is the number of its vertices, and its reverse is denoted by $\rev{P}$. A linear forest is a union of vertex-disjoint paths, including single vertices. Constants in an expression $0<x\ll y$ are chosen from right to left, so that $x$ is sufficiently small in terms of $y$. All asymptotic estimates are for the order of the graph tending to infinity with the stated parameters fixed.
+
+\section{An extremal colouring}\label{sec:construction}
+
+We start with the optimisation common to the construction and the lower bound. For $0\le t\le1/3$ and $0<d<1$, let
+\[
+ g_d(t)=\frac{(1-t)(d-t)}{2(1-2t)}.
+\]
+\begin{lemma}\label[lemma]{lem:min}
+For $1/2\le d<1$ we have $f(d)=\min_{0\le t\le1/3}g_d(t)$. The minimum is attained at
+\[
+ t_d=\min\left\{\frac13,\,\frac{1-\sqrt{2d-1}}{2}\right\}.
+\]
+In particular, $f$ is continuous and $2f(d)<d$ for $d<1$.
+\end{lemma}
+\begin{proof}
+Differentiation gives
+\[
+ g_d'(t)=\frac{d-1+2t-2t^2}{2(1-2t)^2}.
+\]
+The numerator increases on $[0,1/3]$ and has value $d-5/9$ at $1/3$. Thus the minimum is at $1/3$ if $d\le5/9$, and otherwise at the smaller root of the numerator. We have $g_d(1/3)=d-1/3$. Writing $s=\sqrt{2d-1}$ gives $g_d((1-s)/2)=(1+s)^2/8=(d+s)/4$ in the second case. Finally, $g_d(0)=d/2$ and $g'_d(0)<0$.
+\end{proof}
+
+\begin{proposition}\label[proposition]{prop:construction}
+Fix $1/2\le d<1$ and $0<t\le1/3$ with $d<1-t$. For every sufficiently large $n$ there is an edge-coloured $n$-vertex graph $G$ with $\delta(G)\ge dn$ and $\Dmon(G)\le g_d(t)n+O_{d,t}(1)$ containing no properly coloured spanning $2$-factor.
+\end{proposition}
+\begin{proof}
+Partition the vertices into $A,B,C$ with
+\[
+ |B|=\lfloor tn\rfloor,\qquad |A|=|B|+1,\qquad m:=|C|=n-2|B|-1.
+\]
+Make all vertices of $B$ universal and let $A$ be independent. We shall assign every edge of $G-B$ to one of its endpoints in $C$. At each $v\in C$ all edges assigned to $v$ will have the same colour. A properly coloured $2$-factor could then use at most $m$ edges of $G-B$, whereas every spanning $2$-factor uses at least $n-2|B|=m+1$. It remains to control the number of edges assigned to each vertex.
+
+Put $r=\lceil dn\rceil-|B|$. Since $d<1-t$, we have $0<r<m$ for large $n$. Give each vertex of $A$ exactly $r$ neighbours in $C$ so that the degrees into $A$ of the vertices in $C$ are either $q$ or $q+1$, where
+\[
+ q=\left\lfloor\frac{r|A|}{m}\right\rfloor .
+\]
+Indeed, list $C$ cyclically and assign consecutive blocks of $r$ entries from the repeated list to successive vertices of $A$. Assign each of these edges to its endpoint in $C$.
+
+Set $h=\lceil\max\{0,r-q\}/2\rceil$. Writing $p=(d-t)/(1-2t)$, we have $0<p<1$ and
+\[
+ q=ptn+O(1),\qquad 2h=p(1-3t)n+O(1)<m.
+\]
+Identify $C$ with $\mathbb Z/m\mathbb Z$ and add the arcs $i\to i+j$ for $1\le j\le h$. These orient a simple $2h$-regular graph on $C$. Assign each internal edge to its tail. Every vertex of $C$ now has degree at least $|B|+q+2h\ge\lceil dn\rceil$, and every vertex of $A$ has degree $\lceil dn\rceil$.
+
+Give each $v\in C$ its own colour and use it on exactly the edges assigned to $v$. Give each edge meeting $B$ a separate new colour. At a vertex of $C$ all incoming arcs have distinct colours different from its own. At a vertex of $A$ the colours on its incident edges are also distinct. Hence
+\[
+ \Dmon(G)\le q+1+h
+ =\left(pt+\frac{p(1-3t)}{2}\right)n+O(1)
+ =g_d(t)n+O(1).
+\]
+The initial counting argument proves the assertion.
+\end{proof}
+
+For $t=t_d$ the condition $d<1-t$ follows from $d\le5/9$ in the first range and from $\sqrt{2d-1}>2d-1$ in the second. Thus \cref{lem:min,prop:construction} give
+\begin{equation}\label{eq:upper}
+ \mu(d)\le\mu_{\pc}(d)\le f(d).
+\end{equation}
+For the second inequality, observe that for any fixed $\lambda>f(d)$ the error term in \cref{prop:construction} is smaller than $(\lambda-f(d))n$ for large $n$.
+
+\section{Fractional compatible transitions}\label{sec:frac}
+
+For a vertex $v$ and distinct $u,w\in N(v)$, let $q_v(u,w)=q_v(w,u)$ be a nonnegative real number, taken to be zero if $vu$ and $vw$ are incompatible. Set $q_v(u,u)=0$. We call $q$ a \defn{fractional compatible transition system} if
+\begin{equation}\label{eq:trans}
+ \sum_{\{u,w\}\in\binom{N(v)}2}q_v(u,w)=1
+ \quad(v\in V(G)),\qquad
+ x_{vu}:=\sum_{w\in N(v)}q_v(u,w)=x_{uv}
+ \quad(uv\in E(G)).
+\end{equation}
+Thus $x_{vu}$ is the probability that the local choice at $v$ uses $vu$, and $\sum_u x_{vu}=2$. Assigning weight one to the pair used at each vertex of a compatible $2$-factor gives such a system. The algorithmic problem of finding a compatible $2$-factor for given local restrictions was studied by Kratochv\'il and Poljak~\cite{KP}.
+
+\subsection{A matching criterion}
+
+For each $v$ choose a set $M_v\subseteq N(v)$. We say that $vu$ is \defn{marked at $v$} if $u\in M_v$. Let $J=J(G,M)$ be the graph obtained by replacing each $v$ by two vertices $v^0,v^1$. For each $uv\in E(G)$, put $u^iv^j\in E(J)$ exactly when
+\begin{equation}\label{eq:clone}
+ (i=0\text{ or }v\notin M_u)\quad\text{and}\quad
+ (j=0\text{ or }u\notin M_v).
+\end{equation}
+In particular, $N_J(v^1)\subseteq N_J(v^0)$. A \defn{fractional perfect matching} of $J$ assigns nonnegative weights to its edges so that the sum at every vertex is one.
+
+\begin{proposition}\label[proposition]{prop:dual}
+Let $b$ be a nonnegative integer and let $G$ be a graph with $\delta(G)\ge b+2$. The following are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Every $b$-bounded incompatibility system on $G$ admits a fractional compatible transition system.
+ \item For every choice of $M_v\subseteq N(v)$ with $|M_v|\le b+1$ for all $v$, the graph $J(G,M)$ has a fractional perfect matching.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+First suppose that (i) holds and fix the marked sets in (ii). At each $v$, forbid exactly the pairs of edges both marked at $v$. This gives a $b$-bounded system. Choose $q$ as in~\eqref{eq:trans}. For each pair of positive weight at $v$, assign its two edges bijectively to $v^0,v^1$, giving the marked edge, if any, to $v^0$. Let $p_{vu}^i$ be the total weight of pairs assigning $vu$ to $v^i$. Then
+\[
+ p_{vu}^0+p_{vu}^1=x_{vu},\qquad \sum_u p_{vu}^i=1,\qquad
+ p_{vu}^1=0 \text{ if }u\in M_v .
+\]
+For $uv$ with $x_{vu}>0$ give $v^iu^j$ weight $p_{vu}^i p_{uv}^j/x_{vu}$, and use zero weights when $x_{vu}=0$. Every positive weight lies on an edge of $J$ by~\eqref{eq:clone}. Summing first over $j$ and then over $u$ shows that the weight at $v^i$ is one.
+
+Now suppose that (ii) holds. Fix a $b$-bounded system $\F$ and allow an arbitrary probability distribution on the compatible pairs at each $v$. There is at least one such pair since $d(v)\ge b+2$. Take one orientation of every edge $vu$ and consider the vector with entries $x_{vu}-x_{uv}$ in these orientations. The set of attainable vectors is a compact convex set, being the linear image of a product of simplices. If it does not contain the origin, strict separation from the origin gives numbers $w_{vu}=-w_{uv}$ satisfying
+\begin{equation}\label{eq:sep}
+ \sum_{v\in V(G)}\
+ \min_{\substack{u,z\in N(v),\ u\ne z\\ vu,vz\text{ compatible}}}
+       (w_{vu}+w_{vz})>0 .
+\end{equation}
+Indeed, with the sign of the separating functional chosen suitably, its minimum is positive, and the minimum can be taken independently at each vertex.
+
+Let $t_v$ be half the minimum at $v$ in~\eqref{eq:sep}. Put
+\[
+ z_{vu}=w_{vu}-t_v,\qquad
+ h_v=\max\{0,-\min_{u\in N(v)}z_{vu}\},\qquad
+ M_v=\{u\in N(v):z_{vu}<h_v\}.
+\]
+If $h_v=0$, then $M_v$ is empty. Otherwise choose $u_*$ with $z_{vu_*}=-h_v$. For every $u\in M_v\setminus\{u_*\}$ the sum $z_{vu_*}+z_{vu}$ is negative. Such an edge $vu$ must therefore be incompatible with $vu_*$. It follows that $|M_v|\le b+1$.
+
+Assign $s(v^0)=t_v-h_v$ and $s(v^1)=t_v+h_v$. We have $w_{vu}\ge s(v^0)$ for every $u\in N(v)$, and $w_{vu}\ge s(v^1)$ for every $u\in N(v)\setminus M_v$. By antisymmetry, every edge $xy$ of $J(G,M)$ satisfies $s(x)+s(y)\le0$. If $\varphi$ is a fractional perfect matching given by (ii), then
+\[
+ 0<2\sum_v t_v=\sum_{x\in V(J)}s(x)
+ =\sum_{xy\in E(J)}\varphi(xy)\big(s(x)+s(y)\big)\le0.
+\]
+This contradiction proves (i).
+\end{proof}
+
+\subsection{Counting marked edges}
+
+We next give a minimum degree condition for the matching in \cref{prop:dual}. We include a variant for graphs of minimum degree just below half their order.
+
+\begin{lemma}\label[lemma]{lem:clone}
+Let $G$ be an $n$-vertex graph and let $M_v\subseteq N(v)$ satisfy $|M_v|\le\lambda n$ for all $v$, where $\lambda\ge0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item\label{part:normal} If $1/2\le d<1$, $\delta(G)\ge dn$ and $\lambda\le f(d)$, then $J(G,M)$ has a fractional perfect matching.
+ \item\label{part:small} For every $0<\kappa,\epsilon<1/6$ there exists $\tau>0$ such that $J(G,M)$ has a fractional perfect matching whenever
+ \[
+  \delta(G)\ge(1/2-\tau)n,\qquad \alpha(G)\le(1/2-\kappa)n,
+  \qquad \lambda\le1/6-\epsilon .
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use the criterion that a graph $J$ has a fractional perfect matching if and only if $|N_J(I)|\ge |I|$ for every independent set $I$. Necessity follows by summing matching weights. For sufficiency, take the bipartite double cover with a left and a right copy of $V(J)$ and both directions of each edge between the two sides. If Hall's condition fails for a set $S$ on the left, regard $S$ as a subset of $V(J)$. Then $I=S\setminus N_J(S)$ is independent and $N_J(I)\subseteq N_J(S)\setminus S$, giving $|N_J(I)|<|I|$. Otherwise a perfect matching of the double cover, with weight $1/2$ for each matched direction of an edge, gives the required fractional perfect matching.
+
+Suppose that $J=J(G,M)$ has no fractional perfect matching, and choose an independent set $I$ with $|I|>|N_J(I)|$. If $v^0\in I$ and $v^1\notin I$, replace $v^0$ by $v^1$. As $N_J(v^1)\subseteq N_J(v^0)$, this preserves independence and does not increase the neighbourhood. After all replacements assign weight $-1$ on $I$, weight $1$ on $N_J(I)$ and weight $0$ elsewhere. The weight at $v^0$ is at least that at $v^1$. This gives six classes of vertices of $G$.
+\[
+\begin{array}{c|rrrrrr}
+ \text{class}&A&B&C&D&E&F\\ \hline
+ \text{weight at }v^0&-1&0&1&1&1&0\\
+ \text{weight at }v^1&-1&-1&-1&0&1&0
+\end{array}
+\]
+Denote their respective proportions by $a,b,c,z,t,u$. The total weight is negative, so
+\begin{equation}\label{eq:imb}
+ 2a+b>z+2t,\qquad a+b+c+z+t+u=1 .
+\end{equation}
+
+Every edge of $J$ has nonnegative weight sum. At a given end of an edge of $G$ the least available weight is that of copy $0$ if the edge is marked there, and that of copy $1$ otherwise. Adding these two least weights gives precisely the restrictions in \cref{tab:marks}. For example, on a $BC$ edge the $B$ end has available weight at most zero, so weight $-1$ at the $C$ end must be excluded. On a $BD$ edge only the combination of the two copies of index $1$ has negative sum.
+
+\begin{table}[ht]
+ \centering
+ \begin{tabular}{@{}ll@{}}
+ \toprule
+ Edge types in $G$ & Restriction\\
+ \midrule
+ $AA,AB,AF$ & No such edge exists.\\
+ $AC,BC,CF$ & The edge is marked at its $C$ end.\\
+ $AD$ & The edge is marked at its $D$ end.\\
+ $BB$ & The edge is marked at both ends.\\
+ $BD,CC,CD$ & The edge is marked at least once.\\
+ $BF$ & The edge is marked at its $B$ end.\\
+ \bottomrule
+ \end{tabular}
+ \caption{Restrictions forced by $I$. All unlisted types are unrestricted.}\label{tab:marks}
+\end{table}
+
+Write $d$ for the degree lower bound divided by $n$, taking $d=1/2-\tau$ in (ii). We may assume $\tau<1/12$.
+\medskip
+
+\noindent\textbf{Case 1.} \emph{$t\le1/3$.}
+Put $P=A\cup B\cup C$ and $p=a+b+c$. The sum of degrees over $P$ is at least $dpn^2$. Edges to $E$ contribute at most $tpn^2$. For every other incidence we can charge one unit per mark at $B$ or $D$ and two units per mark at $C$. Indeed, each possible internal edge of $P$ is of type $AC,BC,BB$ or $CC$. The $BB$ edges have two marks and each other type has a mark at $C$. The remaining edges leaving $P$ are covered by one of the indicated marks. Hence
+\begin{equation}\label{eq:countP}
+ p(d-t)\le\lambda(b+2c+z),\qquad
+ b+2c+z=2p-2a-b+z<2(p-t),
+\end{equation}
+where the last inequality follows from~\eqref{eq:imb}. Since $p>0$ and $d>t$, this forces $\lambda>0$ and $p>t$. Using $p\le1-t$, we obtain
+\[
+ \lambda>\frac{p(d-t)}{2(p-t)}
+ \ge\frac{(1-t)(d-t)}{2(1-2t)}=g_d(t).
+\]
+This contradicts \cref{lem:min} in (i). In (ii), the same derivative calculation gives $g_d(t)\ge g_d(1/3)=1/6-\tau$, a contradiction for $\tau<\epsilon$.
+
+\medskip
+\noindent\textbf{Case 2.} \emph{$t>1/3$.}
+Here $a>0$, since otherwise $1-t\ge b>2t$ by~\eqref{eq:imb}. Every vertex of $A$ has neighbours only in $C\cup D\cup E$. Setting $r=a+b$ we obtain
+\begin{equation}\label{eq:r}
+ r\le1-d-u,\qquad 2t<a+r.
+\end{equation}
+In (i) these inequalities imply $t<r\le1-d\le d$. In (ii), $A$ is independent, so $a\le1/2-\kappa$. Then $2t<1-\kappa+\tau$, and $t<1/2-\kappa/4<d$ if $\tau<\kappa/4$.
+
+This time count degrees on $A\cup B$. Apart from edges to $E$, each incidence can be charged to one mark at $B,C$ or $D$. In particular, each internal edge is of type $BB$ and is marked at both ends. Thus
+\[
+ r(d-t)\le\lambda(b+c+z),\qquad
+ b+c+z=1-t-u-a<r+1-3t-u-z\le r+1-3t.
+\]
+Since $r>0$ and $d>t$, we have $\lambda>0$ and $r+1-3t>0$. For $t>1/3$ the ratio $r/(r+1-3t)$ decreases as $r$ increases on this range. By~\eqref{eq:r},
+\begin{equation}\label{eq:h}
+ \lambda>\frac{r(d-t)}{r+1-3t}
+ \ge h_d(t):=\frac{(1-d)(d-t)}{2-d-3t}.
+\end{equation}
+The denominator is positive. If $d\ge1/2$, then $h'_d(t)=(1-d)(4d-2)/(2-d-3t)^2\ge0$, giving
+$\lambda>h_d(1/3)=d-1/3\ge f(d)$.
+For (ii), on $[1/3,1/2-\kappa/4]$ the denominator in~\eqref{eq:h} is bounded away from zero uniformly for $d=1/2-\tau$. Thus $h_{1/2-\tau}(t)$ converges uniformly to $h_{1/2}(t)=1/6$ as $\tau\downarrow0$. Choosing $\tau$ sufficiently small in terms of $\kappa,\epsilon$ gives a contradiction in (ii) as well.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:frac}
+Let $1/2\le d<1$ and $0\le\lambda<f(d)$. Every sufficiently large graph $G$ on $n$ vertices with $\delta(G)\ge dn$ and a $\lambda n$-bounded incompatibility system admits a fractional compatible transition system. Moreover, for every $0<\kappa,\epsilon<1/6$ there is $\tau>0$ such that the same conclusion holds for all sufficiently large graphs with $\delta(G)\ge(1/2-\tau)n$, $\alpha(G)\le(1/2-\kappa)n$ and an $(1/6-\epsilon)n$-bounded system.
+\end{corollary}
+\begin{proof}
+For the first assertion use \cref{prop:dual} with $b=\lfloor\lambda n\rfloor$ and \cref{lem:clone}(i) with any constant strictly between $\lambda$ and $f(d)$. For the second use \cref{lem:clone}(ii) with $\epsilon/2$ in place of $\epsilon$. In each case the gap accommodates the extra mark in $b+1$, and the minimum degree is at least $b+2$ for large $n$.
+\end{proof}
+
+\section{Covering by compatible paths}\label{sec:cover}
+
+In this section we turn fractional transitions into disjoint paths. A distribution satisfying~\eqref{eq:trans} can be concentrated on a small set of pairs. For example, transitions coming from a triangle factor give a walk that never leaves its starting triangle. We will obtain the required spread by first passing to small random induced subgraphs.
+
+We use the following consequence of the hypergraph matching theorem of Pippenger and Spencer~\cite{PS}, in the form given by Pikhurko and Sousa~\cite[Theorem 2.2]{PSou}. The codegree of two distinct vertices is the number of edges containing both.
+\begin{theorem}\label[theorem]{thm:nibble}
+Fix $k\ge2$. Let $\cH$ be a $k$-uniform hypergraph on $n$ vertices, where $D=D(n)\to\infty$ and $D\le n$. Suppose that all but $o(n)$ vertices have degree $(1+o(1))D$, the maximum degree is at most $(1+o(1))D$, and the maximum codegree is $o(D)$. Then $\cH$ has a matching covering all but $o(n)$ vertices.
+\end{theorem}
+
+\subsection{A stationary walk}
+
+\begin{lemma}\label[lemma]{lem:walk}
+Fix $k\ge3$ and $K>0$. Suppose that a graph $H$ of order $n$ with an incompatibility system has nonnegative symmetric weights $q_v(u,w)$ on compatible pairs, zero on all other pairs, satisfying
+\begin{align}
+ a_v&:=\sum_{\{u,w\}\in\binom{N(v)}2}q_v(u,w)\le1,\qquad
+ Z:=\sum_v a_v=(1-o(1))n,\label{eq:mass}\\
+ x_{vu}&:=\sum_w q_v(u,w)=x_{uv},\qquad
+ \max_{v,u,w} q_v(u,w)\le K(\log n)^4/n^2.\label{eq:spread}
+\end{align}
+Then $H$ has a collection of vertex-disjoint compatible paths of order $k$ covering all but $o(n)$ vertices.
+\end{lemma}
+\begin{proof}
+Take the directed edges $uv$ with $x_{uv}>0$ as states of a Markov chain. Choose the initial state and subsequent vertices according to
+\begin{equation}\label{eq:walk}
+ \bP(X_1=u,X_2=v)=\frac{x_{uv}}{2Z},
+ \qquad
+ \bP(X_{i+1}=w\mid X_{i-1}=u,X_i=v)=\frac{q_v(u,w)}{x_{uv}}.
+\end{equation}
+Both distributions are normalised since $\sum_u x_{vu}=2a_v$ and the marginals agree. The distribution on directed edges is stationary, as
+\[
+ \sum_{u:x_{uv}>0}\frac{x_{uv}}{2Z}\frac{q_v(u,w)}{x_{uv}}
+ =\frac{x_{vw}}{2Z}.
+\]
+In particular $\bP(X_i=v)=a_v/Z\le(1+o(1))/n$ at every position. Consecutive edges are compatible.
+
+Call $uv$ light if $x_{uv}<n^{-5/4}$. At any specified step, by stationarity the probability of traversing a light edge is at most $n^2n^{-5/4}/(2Z)=O(n^{-1/4})$. Given any history ending with a non-light edge, the probability of any particular next vertex is at most
+\[
+ L:=K(\log n)^4n^{-3/4}.
+\]
+Call the first $k$ vertices of the walk good if they are distinct and no edge traversed is light. The probability that some vertex repeats before the first light edge is at most $k^2L$, by exposing the vertices in order. Thus the walk is good with probability $1-o(1)$.
+
+Let $\cH$ consist of the $k$-sets realised by good walks. Give a set $T\in\cH$ weight
+\[
+ \omega(T)=\frac nk\bP\big(\{X_1,\ldots,X_k\}=T\text{ and the walk is good}\big).
+\]
+Writing $d_\omega(v)$ for the sum of weights of edges containing $v$, we have
+\[
+ d_\omega(v)\le\frac nk\sum_{i=1}^k\bP(X_i=v)\le1+o(1),
+ \qquad \sum_v d_\omega(v)=n(1-o(1)).
+\]
+Consequently $d_\omega(v)=1+o(1)$ for all but $o(n)$ vertices. Indeed, the sum of the absolute deviations from $1$ is $o(n)$.
+
+To bound weighted codegrees, fix $u\ne v$ and $i<j$. For $j=i+1$ the probability of $X_i=u,X_j=v$ is $x_{uv}/(2Z)=O((\log n)^4/n^2)$ by~\eqref{eq:spread}. For $j\ge i+2$, condition on the history through $X_{j-1}$. A history whose last edge is light cannot contribute to a good walk. On every other history the probability of $X_j=v$ is at most $L$. Hence
+\[
+ \bP(X_i=u,X_j=v\text{ and the walk is good})\le L\,\bP(X_i=u).
+\]
+Summing over positions in either order and multiplying by $n/k$ yields
+\begin{equation}\label{eq:weightedpair}
+ \max_{u\ne v}\sum_{T\supseteq\{u,v\}}\omega(T)=O_k(L).
+\end{equation}
+
+Set $D=\lfloor n^{1/4}\rfloor$ and independently retain each $T$ with probability $D\omega(T)$. By~\eqref{eq:weightedpair} this is at most one for large $n$. The expected degrees are $Dd_\omega(v)$ and all expected codegrees are $O_k(DL)=o(1)$. The probability of a degree deviation greater than $D^{2/3}$ is at most $2\exp(-\Omega(D^{1/3}))$ by the additive Chernoff bound. For each pair the probability of codegree at least $D^{1/2}$ is at most $(\mathrm e/D^{1/2})^{D^{1/2}}$ for large $n$. A union bound gives a realisation satisfying \cref{thm:nibble}. Replace each member of the resulting matching by a good walk with this vertex set.
+\end{proof}
+
+\subsection{Sampling induced subgraphs}
+
+We record how to retain a bound on the independence number under sampling. The density hypothesis below will follow from the absence of a large sparse set.
+\begin{lemma}\label[lemma]{lem:sample}
+Let $0<h<1$ and $\nu,q>0$ be fixed. Suppose every $U\subseteq V(H)$ of size at least $hn$ in an $n$-vertex graph $H$ spans at least $qn^2$ edges. If $S$ is a uniformly random set of size $m=\lceil(\log n)^2\rceil$, then with probability $1-o(1)$ we have $\alpha(H[S])\le(h+\nu)m$.
+\end{lemma}
+\begin{proof}
+Fix a total order on $V(H)$. Given an independent set $I$ of $H$, begin with $C=V(H)$ and $T=\emptyset$. While $|C|\ge hn$, take the first vertex $v$ of maximum degree in $H[C]$. If $v\in I$, add it to $T$ and delete $v$ and all its neighbours from $C$. Otherwise delete only $v$. Each time we add a vertex to $T$ we remove at least $2qn$ vertices from $C$, by the average degree bound. Thus $|T|\le1/(2q)$, and at termination $I\subseteq T\cup C$.
+
+The final set $C=C(T)$ is determined by $T$ alone. Indeed, one can repeat the same algorithm, testing membership in $T$ each time a vertex is inspected. It follows that there are at most $n^{O_q(1)}$ possible sets $C(T)$, each of size less than $hn$. The hypergeometric tail bound gives
+$\bP(|S\cap C(T)|>(h+\nu/2)m)\le\exp(-\Omega_\nu(m))$.
+A union bound over all $T$ proves the assertion, since every independent set in $H[S]$ is independent in $H$ and $|T|\le\nu m/2$ for large $n$.
+\end{proof}
+
+\begin{proposition}[Path covers]\label[proposition]{prop:cover}
+Fix $\beta>0$. In each of the following settings, every sufficiently large graph $H$ on $n$ vertices with the specified incompatibility system has a compatible spanning linear forest with at most $\beta n$ components.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $1/2<d<1$ and $0\le\lambda<f(d)$ are fixed, $\delta(H)\ge dn$ and the system is $\lambda n$-bounded.
+ \item Given $0<\kappa,\epsilon<1/6$ and $q>0$, there exists $\tau>0$ independent of $\beta$ such that it suffices to have $\delta(H)\ge(1/2-\tau)n$, an $(1/6-\epsilon)n$-bounded system and $e(H[U])\ge qn^2$ for all $|U|\ge(1/2-\kappa)n$.
+ \item $H$ is bipartite with two parts of size $m=n/2$, $\delta(H)\ge 19m/20$ and the system is $(2m/5)$-bounded.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We first handle (i) and (ii). Let $S$ be uniform of size $m=\lceil(\log n)^2\rceil$. For every vertex test the set $N(v)$, and for every incident pair $(v,e)$ test the set of $w$ such that $vw$ is incompatible with $e$ at $v$. For each of these $O(n^2)$ sets $W$, the quantity $|W\cap S|$ has mean $m|W|/n$. With probability $1-o(1)$ all these counts differ from their means by at most $\gamma m$, for any fixed $\gamma>0$, by the hypergeometric tail bound and a union bound.
+
+In (i) choose $\gamma$ so that $d-\gamma>1/2$ and $\lambda+\gamma<f(d-\gamma)$. In (ii) let $\tau_*$ be the constant in \cref{cor:frac} for $\kappa/2,\epsilon/2$. Choose $\tau,\gamma$ so that $\tau+\gamma\le\tau_*$ and $\gamma\le\epsilon/2$. In that case \cref{lem:sample} with $h=1/2-\kappa$ and $\nu=\kappa/2$ gives $\alpha(H[S])\le(1/2-\kappa/2)m$ with probability $1-o(1)$. Thus in both cases \cref{cor:frac} gives fractional compatible transitions on $H[S]$ with probability $1-o(1)$.
+
+For every successful sample choose one such system $q^S$ and extend it by zero off $S$. On all other samples set $q^S=0$. Let $q_v(u,w)=(n/m)\bE q^S_v(u,w)$. The edge marginals agree by linearity. Moreover
+\[
+ a_v\le(n/m)\bP(v\in S)=1,\qquad
+ \sum_v a_v=n\,\bP(S\text{ is successful})=(1-o(1))n .
+\]
+Since each local probability is at most one, for distinct $v,u,w$ we have
+\[
+ q_v(u,w)\le\frac nm\bP(\{v,u,w\}\subseteq S)
+ =\frac{(m-1)(m-2)}{(n-1)(n-2)} .
+\]
+These are exactly the bounds needed in \cref{lem:walk}.
+
+For (iii) we construct the weights directly. First find an $r$-regular spanning subgraph $H'$ with $r=\lfloor9m/10\rfloor$. By the integral max-flow min-cut theorem it suffices to verify
+\begin{equation}\label{eq:factor}
+ e_H(X,Y)\ge r(|X|+|Y|-m)
+\end{equation}
+for every $X,Y$ in opposite parts. Indeed, join a source to the first part and the second part to a sink with capacities $r$, and orient the graph edges from the first to the second part with capacity one. The cut containing the source, $X$ and the complement of $Y$ in the second part has capacity $r(m-|X|)+e_H(X,Y)+r(m-|Y|)$.
+
+Only $|X|+|Y|>m$ needs checking. Put $|X|=m-u$, $|Y|=m-v$ with $u\ge v$ by symmetry, and let $\gamma=1/20$. Counting from $X$ gives $e_H(X,Y)\ge(m-u)(m-v-\gamma m)$. Subtracting $(1-2\gamma)m(m-u-v)$ from this last expression gives
+\[
+ uv+\gamma m(m-u-2v)
+ =v(u-\gamma m)+\gamma m(m-u-v).
+\]
+If $u\ge\gamma m$ the right side is nonnegative. Otherwise $u+2v<3\gamma m<m$, so the left side is nonnegative. This proves~\eqref{eq:factor}.
+
+At $v$ form the graph on $N_{H'}(v)$ in which $u,w$ are adjacent when $vu,vw$ are compatible. Its minimum degree is at least $r-1-2m/5$. It contains $s=\lfloor m/100\rfloor$ edge-disjoint Hamilton cycles, since after deleting fewer than $s$ cycles the minimum degree is still at least $r/2$ for large $m$, and we may apply Dirac's theorem repeatedly. Give every pair on one of these cycles weight $1/(rs)$ and all other pairs weight zero. At each vertex of $H$ the total weight is one, and the marginal on each incident edge of $H'$ is $2/r$. Edges outside $H'$ have marginal zero at both ends. The maximum pair weight is $O(n^{-2})$, as desired.
+
+In each case apply \cref{lem:walk} with a fixed integer $k>\max\{2,2/\beta\}$. Adding the uncovered vertices as singleton paths gives at most $n/k+o(n)\le\beta n$ components.
+\end{proof}
+
+\section{Connecting and absorbing paths}\label{sec:join}
+
+The arguments in this section will be used both in the original graph and in dense subgraphs obtained after removing exceptional vertices. We therefore distinguish the order $N$ of the graph in which we make connections from the absolute bound $b$ on the incompatibility system.
+
+\subsection{Connecting across dense cuts}
+
+For $0<\sigma<1/2$ put $c_\sigma=\sigma^2/16$. Given $\xi>0$, we will use the cut condition
+\begin{equation}\label{eq:cuts}
+ e_H(U,V(H)\setminus U)\ge\xi N^2
+ \quad\text{whenever}\quad c_\sigma N\le |U|\le(1-c_\sigma)N .
+\end{equation}
+The following lemma adapts the directed reachability argument of Behague, Di Braccio, Granet and Lo~\cite[Section 5]{BDGL}. The cut condition allows the minimum degree to be below $N/2$.
+
+\begin{lemma}\label[lemma]{lem:join}
+For every $0<\sigma<1/2$ and $\xi>0$ there are $\omega>0$ and $L\in\bN$ such that the following holds for sufficiently large $N$. Suppose $H$ is an $N$-vertex graph with a $b$-bounded system, $\delta(H)\ge2b+\sigma N$ and~\eqref{eq:cuts}. Given disjoint ordered edges $uv,xy$ and a set $S$ of at most $\omega N$ vertices disjoint from their endpoints, there is a compatible path in $H-S$ of length at most $L$ starting with $uv$ and ending with $yx$.
+\end{lemma}
+\begin{proof}
+Choose $0<\theta\ll\sigma,\xi$, set $T=\lceil3/\theta\rceil$ and let $\omega=\theta^2/4$. Let $D$ be the digraph obtained by taking both orientations of each edge of $H$. For an initial edge $uv$, let $D_1$ consist of all arcs $zw$ for which $uvzw$ is a compatible path on four distinct vertices. Recursively, form $D_{i+1}$ by retaining $D_i$ and adding every arc $zw\in D$ having at least $\theta^2N$ predecessors $az\in D_i$ such that $a\ne w$ and $az,zw$ are compatible. Put
+\[
+ U_i=\{z:d^-_{D_i}(z)\ge\theta N\},\qquad
+ V_i=\{z:d^-_{D_i}(z)\ge b+\theta N\}.
+\]
+Both sequences are increasing. The first extension from $uv$ has at least $\delta(H)-b-1$ choices and the second at least $\delta(H)-b-2$. Hence $e(D_1)\ge\sigma^2N^2/2$ for large $N$. Since $e(D_1)\le |U_1|N+\theta N^2$, we have $|U_1|\ge c_\sigma N$.
+
+We claim that for every $i\ge1$,
+\begin{equation}\label{eq:reach}
+ d^+_{D_{i+1}}(z)\ge\delta(H)-b-3\theta N\quad(z\in U_i),
+ \qquad d^+_{D_{i+1}}(z)=d_H(z)\quad(z\in V_i).
+\end{equation}
+Indeed, if $z\in U_i$ has $s=d^-_{D_i}(z)$, an arc out of $z$ missing from $D_{i+1}$ fails the predecessor test for at least $s-\theta^2N\ge(1-\theta)s$ incoming arcs. Each incoming arc fails for at most $b+1$ outgoing arcs, including its reversal. Therefore at most $(b+1)/(1-\theta)\le b+3\theta N$ arcs are missing. If $z\in V_i$, each outgoing arc has at least $\theta N-1\ge\theta^2 N$ suitable predecessors.
+
+There exists $i\le T$ for which both $|U_{i+1}\setminus U_i|$ and $|V_{i+1}\setminus V_i|$ are at most $\theta N$, since the sum of all increments is at most $2N$. Write $U=U_i$, $V=V_i$, $W=U\setminus V$, $D'=D_{i+1}$ and $\overline U=V(H)\setminus U$. Let $e_{D'}(X,Y)$ count arcs from $X$ to $Y$, allowing the sets to intersect. By the definitions of $U_{i+1}$ and $V_{i+1}$,
+\begin{align*}
+ e_{D'}(U,\overline U)&\le2\theta N^2,\\
+ e_{D'}(U,W)&\le(b+\theta N)|W|+\theta N^2 .
+\end{align*}
+Indeed, among the vertices outside $U$, only those in $U_{i+1}\setminus U_i$ can have indegree at least $\theta N$ in $D'$. Among the vertices of $W$, only those in $V_{i+1}\setminus V_i$ can have indegree at least $b+\theta N$. By~\eqref{eq:reach}, every arc from $W$ to $V$ has its reverse in $D'$. Consequently
+\[
+ (\delta(H)-b-3\theta N)|W|-2\theta N^2
+ \le e_{D'}(W,U)\le e_{D'}(U,W)\le(b+\theta N)|W|+\theta N^2 .
+\]
+Using $\delta(H)\ge2b+\sigma N$ yields $|W|\le6\theta N/\sigma$. All arcs out of $V$ are present, so
+\[
+ e_H(U,\overline U)\le2\theta N^2+|W|N<\xi N^2 .
+\]
+Since $|U|\ge c_\sigma N$, condition~\eqref{eq:cuts} gives $|U|>(1-c_\sigma)N$. Taking $\theta$ small enough, $|V_T|\ge |V|>3N/4$.
+
+Perform the construction from each of $uv$ and $xy$, using superscripts to distinguish the two sequences. Choose $z\in V_T^{uv}\cap V_T^{xy}$ outside $S$ and the four endpoints. Choose $az\in D_T^{uv}$ and then $a'z\in D_T^{xy}$ with $az,a'z$ compatible, again avoiding $S$, the endpoints and all previously chosen vertices other than $z$. The second choice has at least $b+\theta N$ candidates before exclusions, of which at most $b$ are incompatible with $az$.
+
+Trace $az$ backwards. If the current arc first appeared in $D_j^{uv}$ with $j>1$, it has at least $\theta^2N$ suitable predecessors in $D_{j-1}^{uv}$. Choose one whose new vertex avoids $S$, the four endpoints, $a'$ and all vertices already used. The index of first appearance decreases. On reaching $D_1^{uv}$ prepend $uv$ as in its definition. This yields a compatible path from $uv$ to $z$ ending with $az$. Trace $a'z$ in the second sequence, now avoiding the entire first path except $z$. In the second trace we also exclude the four initial endpoints when choosing new predecessors. There are always at most $\omega N+O(T)$ excluded vertices, fewer than $\theta^2 N$. Reversing the second path and joining at $z$ gives the required path of length at most $2T+4$.
+\end{proof}
+
+\subsection{Choosing the paths before making the connections}
+
+We use absorption in the sense of~\cite[Section 6]{BDGL}. Our elementary structure consists of two ordered paths of order four. We first choose a disjoint family of these pairs. A single application of \cref{lem:join} per pair then suffices to complete all the structures, regardless of the lengths of the connecting paths.
+
+\begin{lemma}[Absorption with prescribed paths]\label[lemma]{lem:abs}
+Fix $0<\sigma<1/2$, $\xi,\rho>0$ and $0<\alpha<1$. There are $\chi,\beta>0$ such that the following holds. Let $G$ have a $b$-bounded incompatibility system and let $H\subseteq G$ be a graph on $N$ vertices, where $N$ is sufficiently large. Suppose $\delta(H)\ge2b+\sigma N$, condition~\eqref{eq:cuts} holds, and one of the following is satisfied.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item For any two distinct vertices $a,c$ of $H$,
+ $\eord_H(N_H(a),N_H(c))\ge\rho N^2$.
+ \item $H$ is bipartite and $\delta(H)\ge 12N/25$.
+\end{enumerate}
+Let $\cR$ be a collection of disjoint compatible paths in $G$, each of order at least three, with at most $\chi N$ vertices in total. There are two possible prescriptions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item Both end-edges of every path of $\cR$ lie in $H$. The collection may be empty.
+ \item Two distinct oriented paths of $\cR$ are specified as the first and last paths. All end-edges lie in $H$ except possibly the initial edge of the first path and the final edge of the last path.
+\end{enumerate}
+Then there is a compatible cycle $P$ in \textup{(a)}, or a compatible path $P$ with the prescribed first and last paths in \textup{(b)}, containing all paths of $\cR$ as segments. We have $|V(P)|\le\alpha N$, and all edges added to $\cR$ lie in $H$.
+
+Furthermore, if $F$ is a compatible linear forest in $H-V(P)$ with at most $\beta N$ components, then $P$ can be replaced by a compatible cycle or path of the same kind on $V(P)\cup V(F)$, preserving all prescribed segments. In \textup{(ii)} we require that $F$ have equally many vertices in the two parts of $H$.
+\end{lemma}
+
+\begin{proof}
+All neighbourhoods in this proof are taken in $H$. We will choose disjoint ordered eight-tuples of vertices in $H$ giving two compatible paths
+\begin{equation}\label{eq:blocks}
+ a'a p p' \qquad\text{and}\qquad c'c q q'.
+\end{equation}
+They will be joined in this order. Denote the resulting segment by
+\begin{equation}\label{eq:before}
+ a'a p p'\, R\, c'c q q',
+\end{equation}
+where $R$ lists only the internal vertices between $p'$ and $c'$. The connection will ensure compatibility at $p'$ and $c'$. Two replacements of this segment will be used.
+
+\medskip
+\noindent\emph{Absorbing a path.}
+For a compatible path $Q$ of order at least two, record its first and last vertices $x,y$ and their respective neighbours $x_1,y_1$ on $Q$. We allow $x_1=y$ and $y_1=x$ for a single edge, and $x_1=y_1$ for a path of order three. In (i) we also allow a singleton $Q=x$, taking $x=y$. In (ii) we consider only paths of even order, so $x,y$ are in opposite parts.
+
+For an eight-tuple disjoint from the recorded vertices we want to replace~\eqref{eq:before} by
+\begin{equation}\label{eq:after}
+ a'a\, Q\, c c'\,\rev{R}\,p'p q q'.
+\end{equation}
+Here $Q$ lists all its vertices from $x$ to $y$. For each possible record there are $\Omega(N^8)$ ordered tuples allowing this replacement whenever the whole of $Q$ is disjoint from the segment. To see this, first choose distinct $a\in N(x)$ and $c\in N(y)$ such that $x_1xa$ and $y_1yc$ are compatible. For a singleton choose $a,c$ such that $axc$ is compatible. There are $\Omega(N^2)$ choices, since at most $b$ neighbours are excluded by one incident edge. Next choose an ordered edge $pq$ with $p\in N(a)$ and $q\in N(c)$. In (i) there are at least $\rho N^2$ choices before excluding repeated or recorded vertices. In (ii) the two parts have size at most $13N/25$. The vertices $a,c$ are in opposite parts, so each $p\in N(a)$ has at least $11N/25$ neighbours in $N(c)$. Again there are $\Omega(N^2)$ choices.
+
+At $a,p,c,q$ choose neighbours $a',p',c',q'$ respectively. The new incident edge at each of these four vertices must be compatible with the edges to both vertices in the corresponding entry below.
+\[
+\begin{array}{c|cccc}
+ \text{vertex}&a&p&c&q\\ \hline
+ \text{neighbours in the two traversals}
+   &p,x&a,q&q,y&c,p
+\end{array}
+\]
+At each step there are at least $\delta(H)-2b-O(1)\ge\sigma N-O(1)$ choices, keeping all vertices distinct and outside the record. This proves the count. As illustrated in \cref{fig:switch}, the two end-edges are unchanged. The transitions at $p'$ and $c'$ and inside the connection are merely reversed. All other new transitions are exactly those imposed above or lie in $Q$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.87cm, every node/.style={font=\small},
+ dot/.style={circle,inner sep=0pt,minimum size=4pt,fill=black},
+ link/.style={line width=.9pt,blue!65!black,dashed},
+ newedge/.style={line width=1.1pt,Maroon}]
+ \foreach \row/\names in {0/{a',a,p,p',c',c,q,q'},-1.55/{a',a,c,c',p',p,q,q'}}{
+   \foreach \xx [count=\ii] in {0,1,3,4,6.2,7.2,9.2,10.2}{
+      \coordinate (v\ii) at (\xx,\row);
+   }
+   \draw[line width=.75pt] (v1)--(v2) (v3)--(v4) (v5)--(v6) (v7)--(v8);
+   \draw[link] (v4)--(v5);
+   \foreach \nam [count=\ii] in \names{
+      \node[dot] at (v\ii){};
+      \node[below=1.8pt] at (v\ii){$\nam$};
+   }
+   \ifdim\row pt=0pt
+      \draw[thick] (v2)--(v3) (v6)--(v7);
+      \node[above=1pt,blue!65!black] at (5.1,\row){$R$};
+      \node[left=10pt] at (v1){Before};
+   \else
+      \draw[newedge] (v2)--(v3) (v6)--(v7);
+      \node[above=1pt,Maroon] at (2,\row){$Q$};
+      \node[above=1pt,blue!65!black] at (5.1,\row){$\rev R$};
+      \node[left=10pt] at (v1){After};
+   \fi
+ }
+\end{tikzpicture}
+\caption{Absorbing $Q$ between $a$ and $c$. The edge $pq$ completes the second traversal.}\label{fig:switch}
+\end{figure}
+
+\noindent\emph{Absorbing two singletons in the bipartite case.}
+Let $x,y$ lie in opposite parts. They need not be adjacent. We now replace~\eqref{eq:before} by
+\begin{equation}\label{eq:two}
+ a'a x c c'\,\rev{R}\,p'p y q q'.
+\end{equation}
+Choose $a,c\in N(x)$ with $axc$ compatible. Choose $p\in N(a)\cap N(y)$ and $q\in N(c)\cap N(y)$ with $pyq$ compatible. Each intersection has at least $11N/25$ vertices and $b<N/4$, so there are $\Omega(N^4)$ choices of four distinct vertices avoiding $x,y$. Now choose $a',p',c',q'$ as before, with the respective pairs of neighbours $p,x$ at $a$, $a,y$ at $p$, $q,x$ at $c$ and $c,y$ at $q$. This gives $\Omega(N^8)$ tuples for each ordered pair $x,y$ and proves compatibility of~\eqref{eq:two}.
+
+\medskip
+\noindent\emph{A simultaneous choice.}
+There are $O(N^4)$ records, including singleton records and the pairs in~\eqref{eq:two}. Each count above depends only on the record. Choose $\gamma>0$ so that every record has at least $2\gamma N^8$ suitable tuples. Let $\omega,L$ be given by \cref{lem:join}. Take $s,\chi>0$ sufficiently small that
+\begin{equation}\label{eq:budgets}
+ 8\chi\le\gamma,\qquad
+ 64s\le\gamma/16,\qquad
+ (\chi+16s)+L(\chi+4s)<\min\{\alpha,\omega\}.
+\end{equation}
+At most $8\chi N^8$ tuples meet $V(\cR)$, so there remain at least $\gamma N^8$ suitable tuples per record.
+
+Independently sample each ordered eight-tuple of distinct vertices outside $V(\cR)$ satisfying~\eqref{eq:blocks} with probability $sN^{-7}$. The expected size is at most $sN$ and the expected count for each record is at least $\gamma sN$. By Chernoff's inequality and a union bound, with probability $1-o(1)$ at most $2sN$ tuples are sampled and at least $\gamma sN/2$ are suitable for each record. There are at most $64N^{15}$ ordered pairs of distinct intersecting tuples, so the expected number of sampled intersecting pairs is at most $64s^2N$. By~\eqref{eq:budgets} and Markov's inequality, with positive probability the preceding conclusions hold and the number of such pairs is at most $\gamma sN/4$. Delete one member of each intersecting pair still present. The resulting tuples are disjoint and there are at least $\gamma sN/4$ suitable tuples for every record.
+
+\medskip
+\noindent\emph{Joining and replacing.}
+List the paths in $\cR$ and the two paths of each retained tuple, keeping the two paths of a tuple consecutive in the order~\eqref{eq:blocks}. In (a) use a cyclic list, and in (b) place the two specified paths first and last with the required orientations. For each consecutive pair, apply \cref{lem:join} to the last edge of the first path in its order of traversal and the first edge of the second path in reverse order. The connecting path overlaps the two given paths in these edges. Exclude every vertex of $H$ already on a listed path or a previous connection except the four required endpoints. Before joining we use at most $(\chi+16s)N$ vertices and have at most $(\chi+4s)N$ paths. Thus~\eqref{eq:budgets} permits all joins, including the closing join in (a), and gives $|V(P)|\le\alpha N$. Every retained tuple now occurs in a segment of the form~\eqref{eq:before}.
+
+Put $\beta=\gamma s/8$. In (i) assign one record to each component of $F$. In (ii) remove one end vertex from each odd-order component, retaining that vertex as a singleton and omitting any empty path. Each remaining path has even order and so covers equally many vertices of the two parts. Since $F$ is balanced, the singletons can be paired across the parts. Use one record per even-order path and one per pair of singletons. There are at most $2\beta N$ records to handle in either case. Each has at least $2\beta N$ suitable tuples. Assign distinct tuples greedily and make the replacements~\eqref{eq:after} or~\eqref{eq:two}. All vertices being inserted lie outside $P$, the segments are disjoint, and each replacement preserves its two end-edges. The result has the required vertices and preserves every path in $\cR$.
+\end{proof}
+
+\section{Graphs with no sparse pair of large sets}\label{sec:general}
+
+We now prove the lower bound. We first treat all minimum degrees strictly above $n/2$ together with one of the cases at equality. For $0<\eta<1/12$ and $\xi>0$, consider the condition
+\begin{equation}\label{eq:large}
+ \eord_G(X,Y)\ge\xi n^2
+ \quad\text{for every } X,Y\subseteq V(G)
+ \text{ with } |X|,|Y|\ge(1/2-\eta)n .
+\end{equation}
+Here $X,Y$ need not be disjoint. Taking $X=Y$ will allow us to use \cref{prop:cover}(ii).
+
+\begin{proposition}\label[proposition]{prop:usual}
+Fix $1/2\le d<1$, $0\le\lambda<f(d)$, $0<\eta<1/12$ and $\xi>0$. Let $G$ be a sufficiently large graph on $n$ vertices with $\delta(G)\ge dn$, a $\lambda n$-bounded incompatibility system and property~\eqref{eq:large}. Then $G$ has a compatible Hamilton cycle.
+\end{proposition}
+\begin{proof}
+By \cref{lem:min}, fix $0<\sigma<\min\{1/2,d-2\lambda\}$. If both sides of a cut have size at least $(1/2-\eta)n$, then~\eqref{eq:large} gives at least $\xi n^2$ crossing edges. Otherwise the smaller side $U$, provided $|U|\ge c_\sigma n$, sends at least $|U|(n/2-|U|)\ge c_\sigma\eta n^2$ edges to its complement. Thus~\eqref{eq:cuts} holds with $\min\{\xi,c_\sigma\eta\}$. Further, $\eord_G(N(a),N(c))\ge\xi n^2$ for distinct $a,c$ by~\eqref{eq:large}.
+
+Choose a sufficiently small $\alpha>0$, as specified below. Apply \cref{lem:abs}(i) with $H=G$, $\rho=\xi$, an empty collection of prescribed paths and prescription (a). We obtain $\beta>0$ and a compatible cycle $P$ on at most $\alpha n$ vertices. Put $G'=G-V(P)$ and $n'=|V(G')|$. We have
+\begin{equation}\label{eq:residual}
+ \delta(G')\ge(d-\alpha)n,\qquad
+ \lambda n\le\frac{\lambda}{1-\alpha}\,n'.
+\end{equation}
+
+If $d>1/2$, choose $\alpha$ so that $d-\alpha>1/2$ and $\lambda/(1-\alpha)< f(d-\alpha)$, using continuity. By \cref{prop:cover}(i) we can cover $G'$ by at most $\beta n'$ disjoint compatible paths.
+
+If $d=1/2$, put $\epsilon=(1/6-\lambda)/2$ and take the constant $\tau$ in \cref{prop:cover}(ii) with $\kappa=\eta/2$ and $q=\xi/2$. Here we choose $\alpha$ so that
+\[
+ \alpha<\tau,\qquad \lambda/(1-\alpha)\le1/6-\epsilon,\qquad
+ (1/2-\eta/2)(1-\alpha)\ge1/2-\eta .
+\]
+Then~\eqref{eq:residual} gives the required minimum degree and incompatibility bounds. If $|U|\ge(1/2-\eta/2)n'$ in $G'$, then $|U|\ge(1/2-\eta)n$ and
+\[
+ 2e(G'[U])=\eord_G(U,U)\ge\xi n^2\ge\xi(n')^2 .
+\]
+Thus \cref{prop:cover}(ii) gives the same path cover. In both cases the constants used to choose $\alpha$ are independent of $\beta$. Apply the absorption property of $P$ to this cover to obtain a compatible Hamilton cycle.
+\end{proof}
+
+If $d>1/2$, choose $0<\eta<\min\{1/12,(d-1/2)/2\}$. Every $X,Y$ of size at least $(1/2-\eta)n$ satisfy
+\[
+ \eord_G(X,Y)\ge |X|(dn+|Y|-n)
+ \ge(1/2-\eta)(d-1/2-\eta)n^2.
+\]
+Consequently \cref{prop:usual} proves the whole lower bound on $1/2<d<1$. It remains to treat the Dirac graphs for which~\eqref{eq:large} fails.
+
+\section{The two extremal configurations}\label{sec:extreme}
+
+Throughout this section $G$ is an $n$-vertex Dirac graph and the incompatibility bound is $b=\lambda n$ for a fixed $0\le\lambda<1/6$. We will need a path with prescribed ends in each of two dense subgraphs in the first case. In the second case a preliminary collection of paths corrects the imbalance of a dense bipartite subgraph.
+
+\subsection{The partition}
+
+\begin{lemma}\label[lemma]{lem:stability}
+For every $0<\zeta<10^{-3}$ there are $0<\eta<1/12$ and $\xi>0$ such that the following holds for every sufficiently large $n$-vertex Dirac graph $G$ failing~\eqref{eq:large}. There is a partition $V(G)=A\cup B$ with both part sizes in $[(1/2-\zeta)n,(1/2+\zeta)n]$ and a set $Z$ of at most $\zeta n$ vertices satisfying one of the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Every vertex has at least $n/5$ neighbours in its own part, and each vertex outside $Z$ has at least $(1/2-\zeta)n$ such neighbours.
+ \item Every vertex has at least $n/5$ neighbours in the other part, and each vertex outside $Z$ has at least $(1/2-\zeta)n$ such neighbours.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose $\eta,\xi>0$ with $s:=10(\eta+\xi)<\zeta^2/100$. Take witnesses $X,Y$ to the failure of~\eqref{eq:large} and shrink both to size $\lceil(1/2-\eta)n\rceil$. Put $t=|X\cap Y|/n$. Every vertex in $X\cap Y$ has at least $(1/2-2\eta-t)n$ neighbours in $X\cup Y$. The sum of these degrees is at most $\eord_G(X,Y)$, since an edge inside the intersection contributes twice to both counts. Thus
+\[
+ t(1/2-2\eta-t)<\xi .
+\]
+If $t\le1/4$, then $t<8\xi$. At most $(2\eta+t)n$ vertices outside $X$ lie outside $Y$ as well. Hence $e_G(X,V(G)\setminus X)\le(\xi+2\eta+t)n^2\le sn^2$.
+
+If $t>1/4$, then $t>1/2-2\eta-4\xi$ and $|X\setminus Y|\le(2\eta+4\xi)n$. Here
+\[
+ 2e(G[X])\le\eord_G(X,Y)+|X||X\setminus Y|\le(2\eta+5\xi)n^2.
+\]
+By summing degrees over $X$ we find that the cut with side $X$ has at least
+$|X|n/2-2e(G[X])\ge n^2/4-sn^2$ edges.
+
+Starting with this cut, in the first case move any vertex with fewer than $n/5$ neighbours in its own part to the other part. In the second case move any vertex with fewer than $n/5$ neighbours across the cut. Each move decreases the cut size by at least $n/10$ in the first case and increases it by at least $n/10$ in the second. Since every cut has size at most $n^2/4$, there are at most $10sn$ moves in either case. Both final part sizes differ from $n/2$ by at most $11sn$.
+
+In the first case a vertex with fewer than $(1/2-\zeta)n$ neighbours in its own part has more than $\zeta n$ neighbours across the cut. There are at most $2sn/\zeta$ such vertices. In the second case there are at most $sn^2$ missing crossing edges, and a vertex with fewer than $(1/2-\zeta)n$ neighbours across the cut misses at least $(\zeta-11s)n\ge\zeta n/2$ vertices there. Hence at most $4sn/\zeta$ vertices fail the desired bound. Taking these vertices as $Z$ proves the lemma.
+\end{proof}
+
+We specify the order of choice of the constants for both cases. Set
+\[
+ \sigma=1/10,\quad \xi_0=c_\sigma/5,\quad \rho=1/4,\quad \alpha=1/100 .
+\]
+Take $\chi,\beta$ from \cref{lem:abs} with $\xi_0$ in place of $\xi$. Fix
+$0<\zeta<\min\{10^{-4},\chi/200\}$ and then choose $\eta,\xi$ by \cref{lem:stability}. The constants in \cref{prop:usual} can now depend on these $\eta,\xi$.
+
+Call the vertices of $Z$ exceptional and the remaining vertices normal. In case (i) let $H$ be the subgraph induced by the normal vertices of either part. In case (ii) let $H$ consist of the crossing edges on all normal vertices. In either case, with $N=|V(H)|$,
+\begin{equation}\label{eq:core}
+ N\ge(1/2-2\zeta)n,\qquad
+ \delta(H)\ge(1/2-2\zeta)n\ge 2b+\sigma N .
+\end{equation}
+In case (i), $N\le(1/2+\zeta)n$, so $\delta(H)\ge9N/10$. For distinct $a,c\in V(H)$, each vertex of $N_H(a)$ has at least $4N/5$ neighbours in $N_H(c)$, giving condition (i) of \cref{lem:abs}. In case (ii), $\delta(H)\ge12N/25$, as required in condition (ii) of that lemma.
+
+Both graphs satisfy~\eqref{eq:cuts} with $\xi_0$. For $c_\sigma N\le|U|\le N/2$, the number of edges leaving $U$ is at least $|U|(\delta(H)-|U|)$ in the first case. In the second case, since $H$ is bipartite, $e(H[U])\le |U|^2/4$, so the number is at least $|U|(\delta(H)-|U|/2)$. In either case this is at least $|U|N/5$. Thus all assertions about $H$ needed in \cref{lem:abs} follow from constants fixed before the choice of $\zeta$.
+
+\subsection{A sparse cut}
+
+Assume \cref{lem:stability}(i). There exist two disjoint crossing edges $a_1b_1,a_2b_2$ with $a_i\in A$ and $b_i\in B$. Indeed, if there is no such pair, all crossing edges have a common endpoint, say in $A$. To see this, fix one crossing edge. Every other crossing edge must meet it, and edges meeting it at opposite ends would be disjoint. If the cut is empty we can choose any vertex of $A$ as the common endpoint. The degrees of the other vertices of $A$ and of the vertices of $B$ now give $|A|-1\ge n/2$ and $|B|\ge n/2$, a contradiction.
+
+We construct a spanning compatible path in $G[A]$ from $a_1$ to $a_2$ whose incident edge at $a_i$ is compatible with $a_ib_i$. Reserve $a_1,a_2$ and choose for each $a_i$ a path $a_i u_i v_i$ with $u_i,v_i$ normal in $A$, so that $b_i a_i u_i v_i$ is compatible. Make the paths disjoint. For each exceptional vertex $x$ of $A$ still uncovered, take a compatible path $u x v$ with new normal neighbours and extend it by one edge at each end to new normal vertices of $A$. All choices can be made greedily. Indeed, forbidding $Z$, the reserved vertices and previously used vertices excludes at most $6\zeta n+8$ candidates at each step. At most $b$ further neighbours are ruled out by one prescribed incident edge, and
+\[
+ n/5-b-6\zeta n-8>0
+\]
+for large $n$. This argument also applies to the second choice at the middle vertex $x$.
+
+The prescribed paths use at most $5\zeta n+6\le\chi N$ vertices. Let $H=G[A\setminus Z]$ and use \cref{lem:abs}(i) with prescription (b), taking $a_1u_1v_1$ first and $v_2u_2a_2$ last. All required end-edges belong to $H$. We obtain a compatible $a_1$--$a_2$ path $P$ containing all exceptional vertices of $A$ and using at most $N/100$ vertices. Every vertex of $A$ outside $P$ belongs to $H$. The residual graph $H'=H-V(P)$, of order $N'$, satisfies
+\[
+ N'\ge0.48n,\qquad
+ \delta(H')\ge(1/2-2\zeta-1/100)n\ge 9N'/10,\qquad b\le 3N'/8 .
+\]
+Here we used $N'\le(1/2+\zeta)n$. As $3/8<f(9/10)$, \cref{prop:cover}(i) gives a compatible spanning linear forest of $H'$ with at most $\beta N'$ components. Absorbing it into $P$ preserves the prescribed end paths. Repeating the argument in $B$ with the roles of $a_i,b_i$ interchanged yields a spanning compatible $b_1$--$b_2$ path. The two crossing edges complete a compatible Hamilton cycle.
+
+\subsection{An almost complete cut}
+
+We now assume \cref{lem:stability}(ii), say $|A|\ge|B|$. A cycle using only crossing edges covers equally many vertices in the two parts. To correct the imbalance we first choose a small number of internal edges. They must form compatible paths even when many internal edges are concentrated at a few vertices.
+
+\begin{lemma}\label[lemma]{lem:balance}
+Let $0<\zeta<10^{-4}$ and let $G$ be a sufficiently large $n$-vertex Dirac graph with a $b$-bounded system, where $b\le n/6$. If $A,B$ partition $V(G)$ and $0\le k:=|A|-|B|\le2\zeta n$, then $G[A]$ contains a compatible linear forest with exactly $k$ edges in which every component has one or two edges.
+\end{lemma}
+\begin{proof}
+For $k=0$ take the empty forest. Otherwise put $h=\lceil k/2\rceil$. Every vertex of $A$ has at least $\lceil n/2\rceil-|B|=h$ neighbours in $A$. Let
+\[
+ D=b+10h,\qquad T=\{v\in A:d_{G[A]}(v)>D\}.
+\]
+If $|T|\ge h$, reserve $h$ vertices of $T$ as centres and choose a compatible two-edge path at each centre. Avoid all other centres and all previously used vertices. At each choice fewer than $4h$ vertices are excluded and at most $b$ edges conflict with the first chosen edge at that centre. This gives $2h$ edges.
+
+Suppose $|T|<h$ and set $r=h-|T|$. The graph $J=G[A\setminus T]$ has minimum degree at least $r$ and maximum degree at most $D$. We show that it has a matching of size $2r$. Otherwise, take a maximum matching $M$ and let $U$ consist of the unmatched vertices. It is independent and $|U|\ge |A|-|T|-4r\ge n/2-5h$. For each $xy\in M$, distinct vertices $u,v\in U$ with $ux,vy\in E(J)$ would give an augmenting path $uxyv$. Thus either one end has no neighbour in $U$, or both ends have the same unique neighbour there. It follows that
+\[
+ r|U|\le e_J(U,V(M))\le |M|\max\{D,2\}<2r\max\{D,2\}.
+\]
+This is impossible since $h\le\zeta n+1$ and $2D\le n/3+20h<n/2-5h$ for large $n$.
+
+Fix $2r$ independent edges of $J$. Greedily choose a compatible two-edge path centred at each member of $T$, avoiding the fixed matching, the other centres and all vertices previously chosen. At most $4r+3|T|+1<10h$ vertices are excluded, and the centre has degree greater than $b+10h$ in $A$. The resulting forest has $2r+2|T|=2h$ edges. In both cases delete one edge if $2h=k+1$ and discard isolated vertices.
+\end{proof}
+
+Apply \cref{lem:balance} and denote the resulting forest by $F_0$. Extend each nontrivial component at each end by two crossing edges, always using new normal vertices. At each step avoid all vertices of $F_0$ except the end being extended. For each remaining uncovered exceptional vertex choose a compatible two-edge path centred at it with normal neighbours across the cut, and extend each end once more across the cut to a normal vertex. The resulting paths form a collection $\cR$. The initial forest uses at most $2k$ vertices and has at most $k$ components, so
+\[
+ |V(\cR)|\le 6k+5\zeta n\le17\zeta n\le\chi N .
+\]
+All choices are possible, since each vertex has at least $n/5$ crossing neighbours and the restrictions exclude at most $18\zeta n+b+O(1)$ of them. Each end was extended until its final edge had two normal endpoints. Thus each connecting end-edge lies in the bipartite graph $H$ on the normal vertices.
+
+Apply \cref{lem:abs}(ii) with prescription (a). We obtain a compatible cycle $P$ covering all exceptional vertices and using at most $N/100$ vertices. The only non-crossing edges on $P$ are the $k$ edges of $F_0$ inside $A$. Subtracting the degree sums of $P$ in the two parts gives
+\[
+ |A\cap V(P)|-|B\cap V(P)|=e(P[A])-e(P[B])=k=|A|-|B|.
+\]
+Consequently $H'=H-V(P)$ has equal part sizes, say $m$. As $m\ge(1/2-2\zeta-1/100)n>0.48n$ and $m\le n/2$, we have
+\[
+ \delta(H')\ge(1/2-2\zeta-1/100)n\ge19m/20,\qquad
+ b\le n/6<2m/5 .
+\]
+By \cref{prop:cover}(iii), $H'$ admits a compatible spanning linear forest with at most $2\beta m\le\beta N$ components. It is balanced since it spans $H'$. The absorption property of $P$ now gives a compatible Hamilton cycle in $G$.
+
+\begin{proof}[Proof of \cref{thm:main,thm:pc}]
+Fix $1/2\le d<1$ and $0\le\lambda<f(d)$. For $d>1/2$, \cref{prop:usual} and the observation following its proof apply to every sufficiently large graph of minimum degree at least $dn$. For $d=1/2$, choose the constants as above. If~\eqref{eq:large} holds, use \cref{prop:usual}. Otherwise \cref{lem:stability} gives one of the two partitions just treated. Hence $\mu(d)\ge f(d)$ throughout the interval. Together with~\eqref{eq:upper} and \cref{prop:construction}, this proves both theorems.
+\end{proof}
+
+\section{Finite bounds and concluding remarks}\label{sec:last}
+
+The thresholds in \cref{thm:main,thm:pc} are unchanged if one asks for a spanning $2$-factor in place of a Hamilton cycle. In fact the colouring in \cref{prop:construction} obstructs even a fractional compatible transition system for the same-colour restrictions. Each vertex of $C$ can use total marginal weight at most one on the edges assigned to it. Thus the total edge weight inside $G-B$ is at most $|C|$. On the other hand, the equalities~\eqref{eq:trans} force total edge weight $n$, of which at most $2|B|$ meets $B$. This gives the same contradiction as for an integral factor.
+
+For integers $n\ge 3$ and $D$ with $n/2\le D<n$, let $B(n,D)$ be the greatest integer $b$ such that every $n$-vertex graph of minimum degree at least $D$ with any $b$-bounded incompatibility system admits a compatible Hamilton cycle. Define $B^*(n,D)$ analogously for the existence of a fractional compatible transition system. For fixed $1/2\le d<1$ and $D=\lceil dn\rceil$, we have
+\[
+ f(d)n-o(n)\le B(n,D)\le B^*(n,D)\le f(d)n+O_d(1).
+\]
+This follows from \cref{thm:main},~\eqref{eq:trans} and the preceding paragraph. Taking $b=\lfloor nf(D/n)\rfloor-1$ in \cref{prop:dual} and $\lambda=(b+1)/n$ in \cref{lem:clone}(i) gives $B^*(n,D)\ge b$ for large $n$. In the first range of the formula we can determine $B^*(n,D)$ exactly.
+
+\begin{proposition}\label[proposition]{prop:finite}
+Let $n$ be sufficiently large and let $D$ be an integer with $n/2\le D\le5n/9$. Write $n=3k+\ell$ with $\ell\in\{1,2,3\}$ and put $r=D-k$. Then
+\[
+ B^*(n,D)=
+ \begin{cases}
+  r-1 & \text{if $\ell=1$ and $r$ is odd},\\
+  r-2 & \text{otherwise}.
+ \end{cases}
+\]
+In particular, $B^*(6m,3m)=m-1$ for all sufficiently large $m$.
+\end{proposition}
+\begin{proof}
+The general lower bound above gives $r-2$ since $nf(D/n)=D-n/3=r-\ell/3$. We first give examples for the upper bounds, refining the construction of~\cite[Proposition 1.5]{BDGL}.
+
+Take $k$ universal vertices and let $U$ consist of the remaining $u=2k+\ell$ vertices. When $ur$ is even, take an $r$-regular graph on $U$. In a cyclic ordering use all distances from $1$ to $\lfloor r/2\rfloor$ and, if $r$ is odd, add the antipodal matching. When $ur$ is odd, take a graph on $U$ with one vertex of degree $r+1$ and all others of degree $r$. Indeed, use cyclic distances $1,\ldots,(r-1)/2$ and then take a matching missing one vertex from the cycle of step $(u-1)/2$. This is a cycle since the step is coprime to $u$. Join the unmatched vertex to one of its remaining non-neighbours. These choices are possible since $r\le u-2$. In both cases $\delta(G)\ge k+r=D$.
+
+At each vertex of $U$ forbid every pair of incident edges within $U$, with one exception. If $\ell=3$ and $r$ is odd, impose no restrictions at the unique vertex of internal degree $r+1$. The resulting bound is $r$ when $\ell=1$ and $r$ is odd, and $r-1$ otherwise. In any fractional compatible transition system, the sum of the marginals on edges inside $U$, counted at both ends, is at most $u$ plus one for the possible unrestricted vertex. This is strictly less than $u+\ell$. However, the $k$ universal vertices can account for at most $2k$ units of weight across the cut, leaving at least $2u-2k=u+\ell$ internal incidences in $U$. This contradiction proves the upper bounds.
+
+It remains to prove the lower bound $r-1$ when $n=3k+1$ and $r$ is odd. By \cref{prop:dual} it suffices to allow up to $r$ marks at each vertex. Suppose that the resulting auxiliary graph has no fractional perfect matching. Use the six classes from the proof of \cref{lem:clone}, denoting class $D$ there by $D_0$. Write
+\[
+ T=|E|,\qquad p=|A|+|B|+|C|,\qquad w=|A|+|B|.
+\]
+In terms of these cardinalities, the strict inequality in~\eqref{eq:imb} gives
+\begin{equation}\label{eq:integer}
+ 2|A|+|B|\ge |D_0|+2T+1.
+\end{equation}
+
+If $T\le k$, the count in~\eqref{eq:countP} gives
+\[
+ p(D-T)\le r(|B|+2|C|+|D_0|)\le r(2p-2T-1).
+\]
+Put $j=k-T$. Thus $r(2T+1)\le (r-j)p$, so $r>j$. Using $p\le n-T=2k+1+j$ gives
+\[
+ 0\le (r-j)(2k+1+j)-r(2k-2j+1)=j(3r-2k-1-j).
+\]
+As $3r=3D-3k\le 2k+5/3$ is an integer, $3r\le2k+1$. Hence $j=0$, $p=2k+1$ and equality holds throughout the degree count. Every vertex of $A\cup B\cup C$ must therefore have degree $D$ and be adjacent to every vertex of $E$. Thus $G[A\cup B\cup C]$ is an $r$-regular graph on $2k+1$ vertices, impossible for odd $r$.
+
+If $T=k+j$ with $j\ge1$, then $|A|>0$ by~\eqref{eq:integer} and $w\le n-D$ since $A$ has no neighbours in $A\cup B$. The second degree count of \cref{lem:clone} gives
+\[
+ w(D-T)\le r(|B|+|C|+|D_0|)\le r(w+n-3T-1)=r(w-3j).
+\]
+Indeed, $|B|+|C|+|D_0|\le n-T-|A|$ and~\eqref{eq:integer} gives $|A|\ge 2T+1-w$. As $D-T=r-j$, this yields $w\ge3r$. But $3r-(n-D)=4D-2n+1>0$, a contradiction.
+\end{proof}
+
+How much is lost in passing from fractional transitions to a Hamilton cycle? For fixed $1/2\le d<1$, is $B^*(n,\lceil dn\rceil)-B(n,\lceil dn\rceil)$ bounded by a constant depending only on $d$?
+
+
+{
+\fontsize{9.8pt}{12pt}\selectfont
+\hypersetup{linkcolor={red!70!black}}
+\setlength{\parskip}{2pt plus 0.3ex minus 0.3ex}
+\begin{thebibliography}{HLWY23}
+\bibitem[BDGL26]{BDGL}
+\textsc{Natalie Behague}, \textsc{Francesco Di Braccio}, \textsc{Bertille Granet} and \textsc{Allan Lo} (2026).
+\newblock \href{https://arxiv.org/abs/2603.21984}{Compatible Hamilton cycles in graphs with large minimum degree}.
+\newblock Preprint, arXiv:2603.21984.
+
+\bibitem[BE76]{BE}
+\textsc{B\'ela Bollob\'as} and \textsc{Paul Erd\H{o}s} (1976).
+\newblock \href{https://doi.org/10.1007/BF02756791}{Alternating Hamiltonian cycles}.
+\newblock \emph{Israel Journal of Mathematics} \textbf{23}, 126--131.
+
+\bibitem[CHY25]{CHY}
+\textsc{Xiaohan Cheng}, \textsc{Jie Hu} and \textsc{Donglei Yang} (2025).
+\newblock \href{https://doi.org/10.1002/jgt.23178}{Compatible powers of Hamilton cycles in dense graphs}.
+\newblock \emph{Journal of Graph Theory} \textbf{108}, 257--273.
+
+\bibitem[Dir52]{Dirac}
+\textsc{Gabriel A. Dirac} (1952).
+\newblock \href{https://doi.org/10.1112/plms/s3-2.1.69}{Some theorems on abstract graphs}.
+\newblock \emph{Proceedings of the London Mathematical Society} (3) \textbf{2}, 69--81.
+
+\bibitem[HLWY23]{HLWY}
+\textsc{Jie Hu}, \textsc{Hao Li}, \textsc{Yue Wang} and \textsc{Donglei Yang} (2023).
+\newblock \href{https://doi.org/10.1137/22M1506353}{Graph tilings in incompatibility systems}.
+\newblock \emph{SIAM Journal on Discrete Mathematics} \textbf{37}, 1930--1951.
+
+\bibitem[KP92]{KP}
+\textsc{Jan Kratochv\'il} and \textsc{Svatopluk Poljak} (1992).
+\newblock \href{https://doi.org/10.1016/0166-218X(92)90257-B}{Compatible $2$-factors}.
+\newblock \emph{Discrete Applied Mathematics} \textbf{36}, 253--266.
+
+\bibitem[KLS17]{KLS}
+\textsc{Michael Krivelevich}, \textsc{Choongbum Lee} and \textsc{Benny Sudakov} (2017).
+\newblock \href{https://doi.org/10.1007/s00493-016-3328-7}{Compatible Hamilton cycles in Dirac graphs}.
+\newblock \emph{Combinatorica} \textbf{37}, 697--732.
+
+\bibitem[Lo16]{Lo}
+\textsc{Allan Lo} (2016).
+\newblock \href{https://doi.org/10.1007/s00493-015-3067-1}{Properly coloured Hamiltonian cycles in edge-coloured complete graphs}.
+\newblock \emph{Combinatorica} \textbf{36}, 471--492.
+
+\bibitem[PS07]{PSou}
+\textsc{Oleg Pikhurko} and \textsc{Teresa Sousa} (2007).
+\newblock \href{https://doi.org/10.1016/j.jctb.2007.03.002}{Minimum $H$-decompositions of graphs}.
+\newblock \emph{Journal of Combinatorial Theory, Series B} \textbf{97}, 1041--1055.
+
+\bibitem[PS89]{PS}
+\textsc{Nicholas Pippenger} and \textsc{Joel Spencer} (1989).
+\newblock \href{https://doi.org/10.1016/0097-3165(89)90074-5}{Asymptotic behavior of the chromatic index for hypergraphs}.
+\newblock \emph{Journal of Combinatorial Theory, Series A} \textbf{51}, 24--42.
+
+\end{thebibliography}
+}
+\end{document}

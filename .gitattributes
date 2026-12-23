@@ -1,0 +1,2 @@
+# Preserve exact file bytes; verify.py checks SHA-256 hashes.
+* -text

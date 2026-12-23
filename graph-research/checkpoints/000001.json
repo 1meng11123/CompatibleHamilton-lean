@@ -1,0 +1,17 @@
+{
+  "goal": "main.tex 相容 Hamilton 圈阈值的 Lean 形式化，仅信任稿件引用的外部结果",
+  "summary": "初始化，尚未导入历史成果",
+  "tracks": {
+    "main": {
+      "status": "待定位已有进展",
+      "next": "核对项目约束、现有证明和证书"
+    }
+  },
+  "claims": {},
+  "failures": {},
+  "version": 1,
+  "parent": null,
+  "saved_at": "2026-12-20T07:56:11.488664+00:00",
+  "fingerprints": {},
+  "hashes": {}
+}

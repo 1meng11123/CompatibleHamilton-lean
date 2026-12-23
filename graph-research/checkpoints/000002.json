@@ -1,0 +1,83 @@
+{
+  "goal": "main.tex 相容 Hamilton 圈阈值的 Lean 形式化，仅信任稿件引用的外部结果",
+  "summary": "全区间极值构造和上界，BDGL 1.6 前提下高密度区间的两条主定理。",
+  "tracks": {
+    "main": {
+      "status": "低密度下界尚缺",
+      "next": "证明分数相容转移的匹配判据和标记计数"
+    }
+  },
+  "claims": {
+    "OPT": {
+      "statement": "1/2 ≤ d < 1 的最小值、连续性、参数界",
+      "depends": [],
+      "note": "代数证书",
+      "track": "main",
+      "evidence": [
+        "source/main.tex",
+        "Sharp/Opt.lean"
+      ],
+      "state": "PROVED"
+    },
+    "UP": {
+      "statement": "全区间显式构造、阈值上界",
+      "depends": [
+        "OPT"
+      ],
+      "note": "单色度常数24",
+      "track": "main",
+      "evidence": [
+        "Sharp/Model.lean",
+        "Sharp/Blocks.lean",
+        "Sharp/Arcs.lean",
+        "Sharp/Owners.lean",
+        "Sharp/Construction.lean",
+        "Sharp/Rounding.lean",
+        "Sharp/Threshold.lean"
+      ],
+      "state": "PROVED"
+    },
+    "HIGH": {
+      "statement": "BDGL 定理1.6作为前提时，5/9 ≤ d < 1 两个等式成立",
+      "depends": [
+        "UP"
+      ],
+      "note": "依赖外部定理",
+      "track": "main",
+      "evidence": [
+        "Sharp/External.lean"
+      ],
+      "state": "PROVED"
+    },
+    "LOW": {
+      "statement": "1/2 ≤ d < 5/9 的相容 Hamilton 圈下界",
+      "depends": [],
+      "note": "待形式化",
+      "track": "main",
+      "evidence": [],
+      "state": "GAP"
+    }
+  },
+  "failures": {},
+  "version": 2,
+  "parent": "b4f202412de057ccb2734b7f82cbc5cdf1d81ebced5d0803ec3831ba0c4a5322",
+  "saved_at": "2026-12-20T08:05:21.119026+00:00",
+  "fingerprints": {
+    "OPT": "85f398d35e51da3846c113c4349da78d883e7837a05730c7c6ef173f5f35955c",
+    "UP": "27b6c5c33eff2e4e591b49a20f61551366dc04f20f6980b675a8778ee510c989",
+    "HIGH": "3742e47b9c258616ff37ba52ae81a300dcd29dca9286ccf95a6810c3c9f99d48",
+    "LOW": "176d2de89e52ffd44378a9206b8b43a836accaf2a27f9ae141b54011be69ffd9"
+  },
+  "hashes": {
+    "source/main.tex": "be878d249b33ce2da8d8fa87bc84b9ad2ef32770c695533b3faf5296e90bf8b5",
+    "Sharp/Opt.lean": "76e26b0d3c7d0739784f4533b8f0fdfcc62213ccebd62ece1c0f3debdb2392a9",
+    "Sharp/Model.lean": "65fc751d3cf89773a7552fe16c758284e226611015be639150368f75afc63795",
+    "Sharp/Blocks.lean": "d8055e14a320114093d4d3bd832f8cda4b17ad517780c80b91a3d3ae961607f1",
+    "Sharp/Arcs.lean": "14e8438e6c5c20e4be1d3175b071e45769dae388bb9e9405e503214104e67127",
+    "Sharp/Owners.lean": "9fe40b00031a86677b8d52d0a2df158fac415aafb207df395aa6e098361306aa",
+    "Sharp/Construction.lean": "55aa7997799a893ad728ed493381587ff7f81f6d4f6dccac4a948aa435074ca7",
+    "Sharp/Rounding.lean": "18cdd9d61e87208d2b1f37ef79698f5a18df5c580f9d8cbfb1fa8551045ee28e",
+    "Sharp/Threshold.lean": "5242554e4671b46fd6a09dec5f985de7bc5b42ac8c0633451170f969975431af",
+    "Sharp/External.lean": "6167ca61cd4581367793f553e39cd294dd6217923bee451736c0896040afa928"
+  }
+}
