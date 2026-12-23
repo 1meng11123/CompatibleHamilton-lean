@@ -6,12 +6,12 @@ This project formalizes the two main theorems, the Dirac corollary, the finite-o
 
 [Sharp.full](Sharp/Complete.lean), for every real $1/2\le d<1$, simultaneously proves $\mu(d)=\mu_{\rm pc}(d)=f(d)$ and gives the construction excluding properly coloured spanning 2-factors. It only requires the two inequalities for the interval. `formula_all` in [Audit.lean](Audit.lean) writes the suprema of the two thresholds and the piecewise formula directly into the theorem type. The two-piece formula is
 
-$$
+```math
 f(d)=\begin{cases}
 d-1/3 & 1/2\le d\le5/9,\\
 (d+\sqrt{2d-1})/4 & 5/9<d<1.
 \end{cases}
-$$
+```
 
 | Manuscript result | Checkable declaration |
 |---|---|
